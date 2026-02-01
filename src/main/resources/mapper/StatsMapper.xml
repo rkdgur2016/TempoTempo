@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.web.tempo.mapper.StatsMapper">
+
+    <!-- 월별 운동량(Volume) 통계 -->
+    <select id="getMonthlyVolume" parameterType="String" resultType="java.util.LinkedHashMap">
+        SELECT 
+            DATE_FORMAT(workoutDate, '%b') as label,
+            SUM(weight * reps) as value
+        FROM workoutRecords
+        WHERE userId = #{userId}
+          AND workoutDate >= DATE_SUB(NOW(), INTERVAL 1 YEAR)
+        GROUP BY DATE_FORMAT(workoutDate, '%Y-%m')
+        ORDER BY workoutDate ASC
+    </select>
+
+    <!-- 날짜별 활동 빈도 (Heatmap용) -->
+    <select id="getDailyActivity" parameterType="String" resultType="java.util.LinkedHashMap">
+        SELECT 
+            DATE_FORMAT(workoutDate, '%Y-%m-%d') as date,
+            COUNT(*) as count
+        FROM workoutRecords
+        WHERE userId = #{userId}
+        GROUP BY DATE_FORMAT(workoutDate, '%Y-%m-%d')
+    </select>
+
+</mapper>

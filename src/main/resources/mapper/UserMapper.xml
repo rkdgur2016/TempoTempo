@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.web.tempo.mapper.UserMapper">
+	
+	<insert id="doRegister" parameterType="User">
+		INSERT INTO users(
+			userId, 
+			password,
+			name
+			)
+		VALUES(
+			#{userId},
+			#{password},
+			#{name})
+	</insert>
+	
+	<update id="doUpdate" parameterType="User">
+		UPDATE users
+		SET height=#{height},
+		    weight=#{weight},
+		    skeletalMuscle=#{skeletalMuscle},
+		    level=#{level},
+		    goal=#{goal}
+		WHERE userId=#{userId}
+	</update>
+    
+    <select id="getLogin" parameterType="User" resultType="User">
+		  SELECT u.userId,
+		         u.password,
+		         u.name,
+		         u.userState,
+		         u.subscribeState,
+		         u.grade,
+		         u.height,
+		         u.weight,
+		         u.skeletalMuscle,
+		         u.level,
+		         u.goal
+		  FROM users u
+		  WHERE u.userId = #{userId}
+		</select>
+	
+	<delete id="doDelete" parameterType="User">
+		DELETE FROM users
+		WHERE userId=#{userId};
+	</delete>
+	
+	<select id="doSelectOne" parameterType="User" resultType="User">
+		SELECT userId,
+		 		password,
+		 		name, 
+		 		createdDate, 
+		 		deletedDate, 
+		 		userState,
+		        subscribeState,
+		 		grade,
+		 		height,
+		 		weight,
+		 		skeletalMuscle,
+		 		level,
+		 		goal
+		FROM users
+		where userId = #{userId}
+	</select>
+
+	<insert id="doSave" parameterType="User">
+		INSERT INTO users(userId, password, name, height, weight, skeletalMuscle, level, goal)
+		VALUES(#{userId}, #{password}, #{name}, #{height}, #{weight}, #{skeletalMuscle}, #{level}, #{goal})
+	</insert>
+	
+	<select id="duplicateCheck" parameterType="String">
+		SELECT count(userId)
+		FROM users
+		where userId = #{userId}
+	</select>
+	
+</mapper>

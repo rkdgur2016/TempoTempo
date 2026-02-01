@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.web.tempo.mapper.ExerciseMapper">
+
+    <insert id="doSave" parameterType="Exercise">
+        INSERT INTO exercises (
+            exerciseName,
+            category,
+            intensityFactor,
+            creatorId,
+            createdDate
+        ) VALUES (
+            #{exerciseName},
+            #{category},
+            #{intensityFactor},
+            #{creatorId},
+            NOW()
+        )
+    </insert>
+
+    <select id="doRetrieve" parameterType="Exercise" resultType="Exercise">
+        SELECT 
+            exerciseId,
+            exerciseName,
+            category,
+            intensityFactor,
+            creatorId,
+            createdDate
+        FROM exercises
+        <where>
+            <if test="category != null and category != ''">
+                AND category = #{category}
+            </if>
+        </where>
+        ORDER BY exerciseName ASC
+    </select>
+
+    <select id="doSelectOne" parameterType="Exercise" resultType="Exercise">
+        SELECT 
+            exerciseId,
+            exerciseName,
+            category,
+            intensityFactor,
+            createdDate
+        FROM exercises
+        WHERE exerciseId = #{exerciseId}
+    </select>
+
+    <update id="doUpdate" parameterType="Exercise">
+        UPDATE exercises
+        SET exerciseName = #{exerciseName},
+            category = #{category},
+            intensityFactor = #{intensityFactor}
+        WHERE exerciseId = #{exerciseId}
+    </update>
+
+    <delete id="doDelete" parameterType="Exercise">
+        DELETE FROM exercises
+        WHERE exerciseId = #{exerciseId}
+    </delete>
+    
+    <select id="duplicateCheck" parameterType="String" resultType="int">
+        SELECT count(*)
+        FROM exercises
+        WHERE exerciseName = #{exerciseName}
+    </select>
+
+</mapper>

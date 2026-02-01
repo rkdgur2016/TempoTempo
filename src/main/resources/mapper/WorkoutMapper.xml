@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.web.tempo.mapper.WorkoutMapper">
+    
+    <insert id="doSave" parameterType="Workout">
+        INSERT INTO workoutRecords (
+            userId,
+            exercise,
+            weight,
+            reps,
+            setCount,
+            eccentric,
+            pause,
+            concentric,
+            totalDuration,
+            workoutDate
+        ) VALUES (
+            #{userId},
+            #{exercise},
+            #{weight},
+            #{reps},
+            #{setCount},
+            #{eccentric},
+            #{pause},
+            #{concentric},
+            #{totalDuration},
+            NOW()
+        )
+    </insert>
+
+    <select id="doRetrieve" parameterType="Workout" resultType="Workout">
+        SELECT 
+            recordId,
+            userId,
+            exercise,
+            weight,
+            reps,
+            setCount,
+            eccentric,
+            pause,
+            concentric,
+            totalDuration,
+            workoutDate
+        FROM workoutRecords
+        WHERE userId = #{userId}
+        ORDER BY workoutDate DESC
+    </select>
+
+    <select id="doSelectOne" parameterType="Workout" resultType="Workout">
+        SELECT 
+            recordId,
+            userId,
+            exercise,
+            weight,
+            reps,
+            setCount,
+            eccentric,
+            pause,
+            concentric,
+            totalDuration,
+            workoutDate
+        FROM workoutRecords
+        WHERE recordId = #{recordId}
+    </select>
+
+	<delete id="doDelete" parameterType="Workout">
+        DELETE FROM workoutRecords
+        WHERE recordId = #{recordId}
+    </delete>
+
+</mapper>
