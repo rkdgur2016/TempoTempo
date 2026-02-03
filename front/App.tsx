@@ -18,6 +18,7 @@ export default function App() {
   const [message, setMessage] = useState<{ text: string; type: 'error' | 'success' | null }>({ text: '', type: null });
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [validationErrors, setValidationErrors] = useState<Record<string, 'exceeded' | 'precision' | null>>({});
+  const [isGuest, setIsGuest] = useState(false);
 
   // Global UI State
   const [language, setLanguage] = useState<Language>('ko');
@@ -27,10 +28,10 @@ export default function App() {
   useEffect(() => {
     const savedLang = localStorage.getItem('lang') as Language;
     if (savedLang) setLanguage(savedLang);
-    
+
     const savedTheme = localStorage.getItem('theme') as 'dark' | 'light';
     if (savedTheme) setTheme(savedTheme);
-    
+
     setIsLoaded(true);
   }, []);
 
@@ -67,7 +68,7 @@ export default function App() {
     if (!window.location.hash) {
       window.history.replaceState({ screen: 'login' }, "", "");
     }
-    
+
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
@@ -131,7 +132,7 @@ export default function App() {
   const handleNumericInput = (val: string, field: string, parent: 'user' | 'workout') => {
     const num = val === '' ? 0 : parseFloat(val);
     const errorKey = `${parent}-${field}`;
-    
+
     const parts = val.split('.');
     const isPrecisionError = parts[1] && parts[1].length > 2;
     const isExceededError = num > 999.99;
@@ -154,9 +155,9 @@ export default function App() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     trackActivity('Auth', 'Login Attempt');
-    
-    if (!userEmail.includes('@')) {
-      showFeedback(t.invalidEmail, 'error');
+
+    if (!userEmail) {
+      showFeedback(t.userId, 'error');
       return;
     }
     if (!password) {
@@ -194,21 +195,49 @@ export default function App() {
     }
   };
 
-  const validateEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const handleGuestLogin = () => {
+    trackActivity('Auth', 'Guest Access');
+    setIsGuest(true);
+    setLoggedInEmail('');
+    setUserInfo({
+      height: 0,
+      weight: 0,
+      skeletalMuscle: 0,
+      level: 'beginner',
+      goal: 'hypertrophy'
+    });
+    changeScreen('user-info');
+  };
+
+  const idRules = {
+    length: userEmail.length >= 4 && userEmail.length <= 12,
+    combination: /^(?=.*[a-zA-Z])(?=.*[0-9])/.test(userEmail),
+    alphanumeric: /^[a-zA-Z0-9]+$/.test(userEmail) && !userEmail.includes(' ')
+  };
+
+  const pwRules = {
+    length: password.length >= 8,
+    number: /[0-9]/.test(password),
+    special: /[!@#$%^&*(),.?":{}|<>]/.test(password),
+    match: password.length > 0 && password === confirmPassword
+  };
+
+  const isIdValid = idRules.length && idRules.combination && idRules.alphanumeric;
+  const isPwValid = pwRules.length && pwRules.number && pwRules.special;
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     trackActivity('Auth', 'Signup Attempt');
-    
-    if (!validateEmail(userEmail)) {
-      showFeedback(t.invalidEmail, 'error');
+
+    if (!isIdValid) {
+      showFeedback(t.ruleIdLength, 'error');
       return;
     }
-    if (password.length < 4) {
-      showFeedback(t.minPassword, 'error');
+    if (!isPwValid) {
+      showFeedback(t.rulePwLength, 'error');
       return;
     }
-    if (password !== confirmPassword) {
+    if (!pwRules.match) {
       showFeedback(t.passwordMismatch, 'error');
       return;
     }
@@ -217,7 +246,7 @@ export default function App() {
       const response = await fetch(`${API_BASE_URL}/user/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: userEmail, password, name: userEmail.split('@')[0] })
+        body: JSON.stringify({ userId: userEmail, password, name: userEmail })
       });
 
       if (response.ok) {
@@ -237,10 +266,16 @@ export default function App() {
   const handleUserInfoSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     trackActivity('Profile', 'Profile Update Attempt');
-    
+
     const hasError = Object.keys(validationErrors).some(key => key.startsWith('user-') && validationErrors[key]);
     if (hasError) {
       showFeedback(t.valueExceeded, 'error');
+      return;
+    }
+
+    if (isGuest) {
+      trackActivity('Profile', 'Guest Profile Set');
+      changeScreen('workout-info');
       return;
     }
 
@@ -282,6 +317,7 @@ export default function App() {
     trackActivity('Auth', 'Logout');
     setUserEmail('');
     setLoggedInEmail('');
+    setIsGuest(false);
     setCalculatedTempo(null);
     changeScreen('login');
   };
@@ -302,7 +338,7 @@ export default function App() {
 
   return (
     <Layout
-      userEmail={loggedInEmail || undefined}
+      userEmail={isGuest ? t.guestSession : (loggedInEmail || undefined)}
       grade={userInfo.grade}
       onLogout={handleLogout}
       onNavigate={navigate}
@@ -312,7 +348,9 @@ export default function App() {
       theme={theme}
       onThemeChange={setTheme}
       t={t}
+      isGuest={isGuest}
     >
+
       {screen === 'login' && (
         <div className="w-full max-w-[360px] space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700 flex flex-col justify-center min-h-[70vh]">
           <div className="text-center">
@@ -323,12 +361,12 @@ export default function App() {
             <div className="space-y-1">
               <label className="text-[10px] font-bold text-secondary uppercase mono">{t.userId}</label>
               <input
-                type="email"
+                type="text"
                 required
                 value={userEmail}
                 onChange={e => setUserEmail((e.target as HTMLInputElement).value)}
                 className="w-full bg-secondary border border-theme px-4 py-4 rounded text-sm focus:border-blue-500 outline-none transition-all mono text-primary shadow-inner"
-                placeholder="ID@TEMPO.COM"
+                placeholder="USER_ID"
               />
             </div>
             <div className="space-y-1">
@@ -347,13 +385,19 @@ export default function App() {
             </button>
           </form>
           {message.text && (
-            <div className={`text-center py-2 px-4 rounded border text-[10px] mono font-bold uppercase tracking-widest transition-all animate-in fade-in slide-in-from-top-2 ${
-              message.type === 'error' ? 'bg-red-950/20 border-red-500/50 text-red-500' : 'bg-blue-950/20 border-blue-500/50 text-blue-500'
-            }`}>
+            <div className={`text-center py-2 px-4 rounded border text-[10px] mono font-bold uppercase tracking-widest transition-all animate-in fade-in slide-in-from-top-2 ${message.type === 'error' ? 'bg-red-950/20 border-red-500/50 text-red-500' : 'bg-blue-950/20 border-blue-500/50 text-blue-500'
+              }`}>
               {message.text}
             </div>
           )}
-          <div className="text-center">
+          <div className="flex flex-col gap-4 text-center">
+            <button
+              type="button"
+              onClick={handleGuestLogin}
+              className="w-full bg-transparent border-2 border-theme hover:border-blue-500/50 text-secondary hover:text-primary py-4 font-bold italic text-[10px] rounded active:scale-95 transition-all uppercase shadow-sm tracking-[0.2em] mono"
+            >
+              {t.startAsGuest}
+            </button>
             <button onClick={() => changeScreen('signup')} className="text-[10px] text-dim font-bold hover:text-primary transition-colors mono uppercase">
               {t.newAccount}
             </button>
@@ -368,38 +412,79 @@ export default function App() {
             <p className="text-[10px] text-blue-500 font-bold uppercase mono tracking-[0.2em]">{t.protocolInit}</p>
           </div>
           <form onSubmit={handleSignup} className="space-y-4">
-            <input 
-              type="email" 
-              placeholder={t.userId} 
-              required
-              value={userEmail}
-              onChange={e => setUserEmail(e.target.value)}
-              className="w-full bg-secondary border border-theme px-4 py-4 rounded text-sm focus:border-blue-500 outline-none transition-all mono text-primary shadow-inner" 
-            />
-            <input 
-              type="password" 
-              placeholder={t.password} 
-              required
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              className="w-full bg-secondary border border-theme px-4 py-4 rounded text-sm focus:border-blue-500 outline-none transition-all mono text-primary shadow-inner" 
-            />
-            <input 
-              type="password" 
-              placeholder={t.confirmPassword}
-              required
-              value={confirmPassword}
-              onChange={e => setConfirmPassword(e.target.value)}
-              className="w-full bg-secondary border border-theme px-4 py-4 rounded text-sm focus:border-blue-500 outline-none transition-all mono text-primary shadow-inner" 
-            />
-            <button className="w-full bg-blue-600 hover:bg-blue-500 text-white py-5 font-black italic tracking-widest text-sm rounded active:scale-95 transition-all uppercase shadow-lg shadow-blue-600/20">
+            <div className="space-y-2">
+              <input
+                type="text"
+                placeholder={t.userId}
+                required
+                value={userEmail}
+                onChange={e => setUserEmail(e.target.value)}
+                className="w-full bg-secondary border border-theme px-4 py-4 rounded text-sm focus:border-blue-500 outline-none transition-all mono text-primary shadow-inner"
+              />
+              <div className="px-1 space-y-1">
+                <div className={`flex items-center gap-2 text-[9px] mono font-bold uppercase tracking-tight ${idRules.length ? 'text-green-500' : 'text-dim'}`}>
+                  <span>{idRules.length ? '✓' : '○'}</span> {t.ruleIdLength}
+                </div>
+                <div className={`flex items-center gap-2 text-[9px] mono font-bold uppercase tracking-tight ${idRules.combination ? 'text-green-500' : 'text-dim'}`}>
+                  <span>{idRules.combination ? '✓' : '○'}</span> {t.ruleIdCombination}
+                </div>
+                <div className={`flex items-center gap-2 text-[9px] mono font-bold uppercase tracking-tight ${idRules.alphanumeric ? 'text-green-500' : 'text-dim'}`}>
+                  <span>{idRules.alphanumeric ? '✓' : '○'}</span> {t.ruleIdAlphanumeric}
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <input
+                type="password"
+                placeholder={t.password}
+                required
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                className="w-full bg-secondary border border-theme px-4 py-4 rounded text-sm focus:border-blue-500 outline-none transition-all mono text-primary shadow-inner"
+              />
+              <div className="px-1 space-y-1">
+                <div className={`flex items-center gap-2 text-[9px] mono font-bold uppercase tracking-tight ${pwRules.length ? 'text-green-500' : 'text-dim'}`}>
+                  <span>{pwRules.length ? '✓' : '○'}</span> {t.rulePwLength}
+                </div>
+                <div className={`flex items-center gap-2 text-[9px] mono font-bold uppercase tracking-tight ${pwRules.number ? 'text-green-500' : 'text-dim'}`}>
+                  <span>{pwRules.number ? '✓' : '○'}</span> {t.rulePwNumber}
+                </div>
+                <div className={`flex items-center gap-2 text-[9px] mono font-bold uppercase tracking-tight ${pwRules.special ? 'text-green-500' : 'text-dim'}`}>
+                  <span>{pwRules.special ? '✓' : '○'}</span> {t.rulePwSpecial}
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <input
+                type="password"
+                placeholder={t.confirmPassword}
+                required
+                value={confirmPassword}
+                onChange={e => setConfirmPassword(e.target.value)}
+                className="w-full bg-secondary border border-theme px-4 py-4 rounded text-sm focus:border-blue-500 outline-none transition-all mono text-primary shadow-inner"
+              />
+              {confirmPassword && (
+                <div className={`px-1 flex items-center gap-2 text-[9px] mono font-bold uppercase tracking-tight ${pwRules.match ? 'text-green-500' : 'text-red-500'}`}>
+                  <span>{pwRules.match ? '✓' : '×'}</span> {pwRules.match ? t.pwMatch : t.passwordMismatch}
+                </div>
+              )}
+            </div>
+
+            <button
+              disabled={!isIdValid || !isPwValid || !pwRules.match}
+              className={`w-full py-5 font-black italic tracking-widest text-sm rounded transition-all uppercase shadow-lg ${isIdValid && isPwValid && pwRules.match
+                ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-blue-600/20 active:scale-95'
+                : 'bg-secondary text-dim cursor-not-allowed opacity-50'
+                }`}
+            >
               {t.verifyCreate}
             </button>
           </form>
           {message.text && (
-            <div className={`text-center py-2 px-4 rounded border text-[10px] mono font-bold uppercase tracking-widest transition-all animate-in fade-in slide-in-from-top-2 ${
-              message.type === 'error' ? 'bg-red-950/20 border-red-500/50 text-red-500' : 'bg-blue-950/20 border-blue-500/50 text-blue-500'
-            }`}>
+            <div className={`text-center py-2 px-4 rounded border text-[10px] mono font-bold uppercase tracking-widest transition-all animate-in fade-in slide-in-from-top-2 ${message.type === 'error' ? 'bg-red-950/20 border-red-500/50 text-red-500' : 'bg-blue-950/20 border-blue-500/50 text-blue-500'
+              }`}>
               {message.text}
             </div>
           )}
@@ -439,9 +524,10 @@ export default function App() {
         <div className="w-full max-w-[480px] space-y-12 animate-in fade-in duration-500 flex flex-col justify-center min-h-[70vh]">
           <div className="relative text-center">
             <button
-              onClick={() => changeScreen('dashboard')}
+              onClick={() => changeScreen(isGuest ? 'login' : 'dashboard')}
               className="absolute left-0 top-1/2 -translate-y-1/2 group flex items-center gap-2 text-dim hover:text-primary transition-colors"
             >
+
               <div className="w-8 h-8 flex items-center justify-center rounded-full border border-theme group-hover:border-theme-strong">←</div>
               <span className="text-[10px] mono font-bold uppercase tracking-widest hidden sm:inline">{t.back}</span>
             </button>
@@ -513,19 +599,24 @@ export default function App() {
                 </div>
               </div>
             </div>
-            <button className="w-full bg-blue-600 text-white py-5 font-black italic tracking-widest rounded shadow-xl shadow-blue-600/20 active:scale-[0.98] uppercase">
+            <button
+              disabled={!isProfileComplete}
+              className={`w-full py-5 font-black italic tracking-widest rounded shadow-xl active:scale-[0.98] uppercase transition-all ${isProfileComplete
+                  ? 'bg-blue-600 text-white shadow-blue-600/20 hover:bg-blue-500'
+                  : 'bg-secondary text-dim cursor-not-allowed opacity-50'
+                }`}
+            >
               {t.syncData}
             </button>
             {message.text && (
-              <div className={`text-center py-2 px-4 rounded border text-[10px] mono font-bold uppercase tracking-widest transition-all animate-in fade-in slide-in-from-top-2 ${
-                message.type === 'error' ? 'bg-red-950/20 border-red-500/50 text-red-500' : 'bg-blue-950/20 border-blue-500/50 text-blue-500'
-              }`}>
+              <div className={`text-center py-2 px-4 rounded border text-[10px] mono font-bold uppercase tracking-widest transition-all animate-in fade-in slide-in-from-top-2 ${message.type === 'error' ? 'bg-red-950/20 border-red-500/50 text-red-500' : 'bg-blue-950/20 border-blue-500/50 text-blue-500'
+                }`}>
                 {message.text}
               </div>
             )}
             <button
               type="button"
-              onClick={() => changeScreen('dashboard')}
+              onClick={() => changeScreen(isGuest ? 'login' : 'dashboard')}
               className="w-full text-[10px] mono font-bold text-dim hover:text-secondary transition-colors uppercase tracking-[0.4em]"
             >
               {t.cancel}
@@ -538,9 +629,10 @@ export default function App() {
         <div className="w-full max-w-[480px] space-y-12 animate-in fade-in duration-500 flex flex-col justify-center min-h-[70vh]">
           <div className="relative text-center">
             <button
-              onClick={() => changeScreen('dashboard')}
+              onClick={() => changeScreen(isGuest ? 'user-info' : 'dashboard')}
               className="absolute left-0 top-1/2 -translate-y-1/2 group flex items-center gap-2 text-dim hover:text-primary transition-colors"
             >
+
               <div className="w-8 h-8 flex items-center justify-center rounded-full border border-theme group-hover:border-theme-strong">←</div>
               <span className="text-[10px] mono font-bold uppercase tracking-widest hidden sm:inline">{t.back}</span>
             </button>
@@ -550,16 +642,16 @@ export default function App() {
           <form onSubmit={handleWorkoutSubmit} className="space-y-8">
             <div className="space-y-1">
               <label className="text-[10px] font-bold text-secondary uppercase mono">{t.movementSelect}</label>
-                <select
-                  value={workoutInfo.exercise}
-                  onChange={e => setWorkoutInfo({ ...workoutInfo, exercise: (e.target as HTMLSelectElement).value })}
-                  className="w-full bg-secondary border border-theme px-4 py-5 rounded text-sm focus:border-red-600 outline-none appearance-none font-black uppercase italic cursor-pointer hover:border-theme-strong transition-all text-primary"
-                >
-                  {exercises.map(ex => (
-                    <option key={ex.exerciseId} value={ex.exerciseName}>{ex.exerciseName.replace('.EXE', '')}.EXE</option>
-                  ))}
-                  {exercises.length === 0 && <option value="">NO_DATA</option>}
-                </select>
+              <select
+                value={workoutInfo.exercise}
+                onChange={e => setWorkoutInfo({ ...workoutInfo, exercise: (e.target as HTMLSelectElement).value })}
+                className="w-full bg-secondary border border-theme px-4 py-5 rounded text-sm focus:border-red-600 outline-none appearance-none font-black uppercase italic cursor-pointer hover:border-theme-strong transition-all text-primary"
+              >
+                {exercises.map(ex => (
+                  <option key={ex.exerciseId} value={ex.exerciseName}>{ex.exerciseName.replace('.EXE', '')}.EXE</option>
+                ))}
+                {exercises.length === 0 && <option value="">NO_DATA</option>}
+              </select>
             </div>
             <div className="grid grid-cols-2 gap-6">
               <div className="space-y-1">
@@ -596,7 +688,7 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => changeScreen('dashboard')}
+              onClick={() => changeScreen(isGuest ? 'user-info' : 'dashboard')}
               className="w-full text-[10px] mono font-bold text-dim hover:text-secondary transition-colors uppercase tracking-[0.4em]"
             >
               {t.abort}
@@ -615,21 +707,23 @@ export default function App() {
             onFinish={async () => {
               trackActivity('Workout', `Finished ${workoutInfo.exercise}`);
               try {
-                await fetch(`${API_BASE_URL}/workout/save`, {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    userId: loggedInEmail,
-                    exercise: workoutInfo.exercise,
-                    weight: workoutInfo.weight,
-                    reps: workoutInfo.reps,
-                    setCount: workoutInfo.setCount,
-                    eccentric: calculatedTempo.eccentric,
-                    pause: calculatedTempo.pause,
-                    concentric: calculatedTempo.concentric,
-                    totalDuration: calculatedTempo.totalDuration
-                  })
-                });
+                if (!isGuest) {
+                  await fetch(`${API_BASE_URL}/workout/save`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      userId: loggedInEmail,
+                      exercise: workoutInfo.exercise,
+                      weight: workoutInfo.weight,
+                      reps: workoutInfo.reps,
+                      setCount: workoutInfo.setCount,
+                      eccentric: calculatedTempo.eccentric,
+                      pause: calculatedTempo.pause,
+                      concentric: calculatedTempo.concentric,
+                      totalDuration: calculatedTempo.totalDuration
+                    })
+                  });
+                }
                 changeScreen('workout-info');
               } catch (error) {
                 console.error('Save workout failed:', error);

@@ -32,8 +32,9 @@ export interface TempoResult {
   eccentric: number;
   pause: number;
   concentric: number;
-  timePerRep: number;
+  singleRepDuration: number;
   totalDuration: number;
+  analysisNote: string;
 }
 
 export type ExercisePhase = 'ready' | 'eccentric' | 'pause' | 'concentric' | 'finished';

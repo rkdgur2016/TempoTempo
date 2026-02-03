@@ -19,7 +19,7 @@ export interface Translation {
   morning: string;
   evening: string;
   bodyweight: string;
-  
+
   // Header
   dashboard: string;
   workout: string;
@@ -39,6 +39,8 @@ export interface Translation {
   enrollment: string;
   protocolInit: string;
   verifyCreate: string;
+  startAsGuest: string;
+  guestSession: string;
 
   // Dashboard Detail
   volumeTitle: string;
@@ -85,7 +87,7 @@ export interface Translation {
   pullup: string;
   optimalTempo: string;
   intensityUp: string;
-  
+
   // Visualizer
   descent: string;
   hold: string;
@@ -169,7 +171,16 @@ export interface Translation {
   logoSub: string;
   valueExceeded: string;
   invalidPrecision: string;
+  ruleIdLength: string;
+  ruleIdCombination: string;
+  ruleIdAlphanumeric: string;
+  rulePwLength: string;
+  rulePwNumber: string;
+  rulePwSpecial: string;
+  idAvailable: string;
+  pwMatch: string;
 }
+
 
 export const translations: Record<Language, Translation> = {
   ko: {
@@ -200,11 +211,11 @@ export const translations: Record<Language, Translation> = {
     confirmPassword: 'KEY_CONFIRM // 비밀번호 확인',
     accessKey: 'ACCESS_KEY',
     startSystem: '시스템 연동 시작',
-    newAccount: '신규 오퍼레이터 등록 (회원가입)',
+    newAccount: '신규 사용자 등록 (회원가입)',
     forgotPassword: '비밀번호 분실',
     existingAccount: '기존 계정으로 로그인 (LOGIN)',
-    enrollment: 'SYSTEM_ENROLL // 신규 등록',
-    protocolInit: '신규 오퍼레이터 등록 // 회원가입',
+    enrollment: '신규 사용자 등록',
+    protocolInit: '회원가입',
     verifyCreate: '계정 생성 및 활성화',
     volumeTitle: '트레이닝 볼륨 분석 (Volume Matrix)',
     volumeDesc: '현재 훈련 주기 내 누적 하중 분포 (kg) 데이터입니다.',
@@ -319,7 +330,17 @@ export const translations: Record<Language, Translation> = {
     logoMain: '템포',
     logoSub: '템포',
     valueExceeded: '최대 허용 범위를 초과했습니다 (MAX: 999.99)',
-    invalidPrecision: '소수점은 최대 2자리까지 입력 가능합니다.'
+    invalidPrecision: '소수점은 최대 2자리까지 입력 가능합니다.',
+    startAsGuest: '게스트로 시작하기 (GUEST MODE)',
+    guestSession: '게스트 세션',
+    ruleIdLength: '4~12자 사이의 길이',
+    ruleIdCombination: '영문/숫자 조합 필수',
+    ruleIdAlphanumeric: '공백 및 특수문자 금지',
+    rulePwLength: '최소 8자 이상의 길이',
+    rulePwNumber: '숫자 1개 이상 포함',
+    rulePwSpecial: '특수문자 1개 이상 포함',
+    idAvailable: '사용 가능한 아이디 형식입니다',
+    pwMatch: '비밀번호가 일치합니다'
   },
   en: {
     statusLine: 'Status: Online',
@@ -443,7 +464,7 @@ export const translations: Record<Language, Translation> = {
     lowerBody: 'LOWER BODY',
     core: 'CORE',
     fullBody: 'FULL BODY',
-    bioMetricMap: 'BIO-METRIC MAPPING',
+    bioMetricMap: 'BIO-METRIC // Physical Indicators',
     height: 'HEIGHT (cm)',
     weight: 'WEIGHT (kg)',
     skeletalMuscle: 'SKELETAL MUSCLE (kg)',
@@ -468,6 +489,16 @@ export const translations: Record<Language, Translation> = {
     logoMain: 'TEMPO',
     logoSub: 'TEMPO',
     valueExceeded: 'Maximum limit exceeded (MAX: 999.99)',
-    invalidPrecision: 'Maximum 2 decimal places allowed.'
+    invalidPrecision: 'Maximum 2 decimal places allowed.',
+    startAsGuest: 'START AS GUEST',
+    guestSession: 'GUEST SESSION',
+    ruleIdLength: '4-12 characters long',
+    ruleIdCombination: 'Must combine letters & numbers',
+    ruleIdAlphanumeric: 'No spaces or special characters',
+    rulePwLength: 'Min 8 characters',
+    rulePwNumber: 'At least one number',
+    rulePwSpecial: 'At least one special character',
+    idAvailable: 'ID format valid',
+    pwMatch: 'Passwords match'
   }
 };

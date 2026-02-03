@@ -57,8 +57,8 @@ const Visualizer: React.FC<VisualizerProps> = ({ tempo, reps, onFinish, onCancel
     setIsPaused(false);
     setCurrentRep(1);
 
-    const repWidth = tempo.timePerRep * UNITS_PER_SECOND;
-    const totalDuration = reps * tempo.timePerRep;
+    const repWidth = tempo.singleRepDuration * UNITS_PER_SECOND;
+    const totalDuration = reps * tempo.singleRepDuration;
 
     scrollTweenRef.current = gsap.to({}, {
       duration: totalDuration,
@@ -158,7 +158,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ tempo, reps, onFinish, onCancel
   }, []);
 
   const generatePath = () => {
-    const repWidth = tempo.timePerRep * UNITS_PER_SECOND;
+    const repWidth = tempo.singleRepDuration * UNITS_PER_SECOND;
     const startX = 0;
     let d = `M ${startX} ${TOP_MARGIN}`;
 
@@ -204,7 +204,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ tempo, reps, onFinish, onCancel
           <span className="text-6xl sm:text-9xl font-black italic tracking-tighter text-primary relative z-10 block">{t.success}</span>
           <div className="h-1 w-full bg-blue-500 mt-4 animate-in slide-in-from-left duration-1000" />
         </div>
-        
+
         <div className="mb-12 flex flex-col items-center">
           <span className="text-[10px] mono text-blue-400 font-bold tracking-[0.4em] uppercase mb-2">{t.setsCompleted.replace(' ', '_')}</span>
           <span className="text-4xl font-black italic text-primary">{setCount}</span>
