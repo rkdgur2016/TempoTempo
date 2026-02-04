@@ -3,6 +3,10 @@ import Layout from './components/Layout';
 import Dashboard from './components/Dashboard';
 import Visualizer from './components/Visualizer';
 import Admin from './components/Admin';
+import Login from './components/Login';
+import Signup from './components/Signup';
+import UserInfoForm from './components/UserInfoForm';
+import WorkoutConfig from './components/WorkoutConfig';
 import { UserInfo, WorkoutInfo, TrainingGoal, TempoResult, Screen, Exercise } from './types';
 import { calculateTempo } from './services/tempoService';
 import { translations, Language } from './translations';
@@ -352,148 +356,36 @@ export default function App() {
     >
 
       {screen === 'login' && (
-        <div className="w-full max-w-[360px] space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700 flex flex-col justify-center min-h-[70vh]">
-          <div className="text-center">
-            <h1 className="text-4xl font-black italic tracking-tighter mb-1 uppercase text-primary transition-colors">{t.sysAuth.split('//')[0]}</h1>
-            <p className="text-[10px] text-blue-500 font-bold uppercase mono tracking-[0.2em]">{t.login}</p>
-          </div>
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div className="space-y-1">
-              <label className="text-[10px] font-bold text-secondary uppercase mono">{t.userId}</label>
-              <input
-                type="text"
-                required
-                value={userEmail}
-                onChange={e => setUserEmail((e.target as HTMLInputElement).value)}
-                className="w-full bg-secondary border border-theme px-4 py-4 rounded text-sm focus:border-blue-500 outline-none transition-all mono text-primary shadow-inner"
-                placeholder="USER_ID"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-[10px] font-bold text-secondary uppercase mono">{t.password}</label>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                className="w-full bg-secondary border border-theme px-4 py-4 rounded text-sm focus:border-blue-500 outline-none transition-all mono text-primary shadow-inner"
-                placeholder="********"
-              />
-            </div>
-            <button className="w-full bg-blue-600 hover:bg-blue-500 text-white py-5 font-black italic tracking-widest text-sm rounded active:scale-95 transition-all uppercase shadow-lg shadow-blue-600/20">
-              {t.startSystem}
-            </button>
-          </form>
-          {message.text && (
-            <div className={`text-center py-2 px-4 rounded border text-[10px] mono font-bold uppercase tracking-widest transition-all animate-in fade-in slide-in-from-top-2 ${message.type === 'error' ? 'bg-red-950/20 border-red-500/50 text-red-500' : 'bg-blue-950/20 border-blue-500/50 text-blue-500'
-              }`}>
-              {message.text}
-            </div>
-          )}
-          <div className="flex flex-col gap-4 text-center">
-            <button
-              type="button"
-              onClick={handleGuestLogin}
-              className="w-full bg-transparent border-2 border-theme hover:border-blue-500/50 text-secondary hover:text-primary py-4 font-bold italic text-[10px] rounded active:scale-95 transition-all uppercase shadow-sm tracking-[0.2em] mono"
-            >
-              {t.startAsGuest}
-            </button>
-            <button onClick={() => changeScreen('signup')} className="text-[10px] text-dim font-bold hover:text-primary transition-colors mono uppercase">
-              {t.newAccount}
-            </button>
-          </div>
-        </div>
+        <Login
+          userEmail={userEmail}
+          setUserEmail={setUserEmail}
+          password={password}
+          setPassword={setPassword}
+          onLogin={handleLogin}
+          onGuestLogin={handleGuestLogin}
+          onSignupRedirect={() => changeScreen('signup')}
+          t={t}
+          message={message}
+        />
       )}
 
       {screen === 'signup' && (
-        <div className="w-full max-w-[360px] space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700 flex flex-col justify-center min-h-[70vh]">
-          <div className="text-center">
-            <h1 className="text-4xl font-black italic tracking-tighter mb-1 uppercase text-primary transition-colors">{t.enrollment}</h1>
-            <p className="text-[10px] text-blue-500 font-bold uppercase mono tracking-[0.2em]">{t.protocolInit}</p>
-          </div>
-          <form onSubmit={handleSignup} className="space-y-4">
-            <div className="space-y-2">
-              <input
-                type="text"
-                placeholder={t.userId}
-                required
-                value={userEmail}
-                onChange={e => setUserEmail(e.target.value)}
-                className="w-full bg-secondary border border-theme px-4 py-4 rounded text-sm focus:border-blue-500 outline-none transition-all mono text-primary shadow-inner"
-              />
-              <div className="px-1 space-y-1">
-                <div className={`flex items-center gap-2 text-[9px] mono font-bold uppercase tracking-tight ${idRules.length ? 'text-green-500' : 'text-dim'}`}>
-                  <span>{idRules.length ? '✓' : '○'}</span> {t.ruleIdLength}
-                </div>
-                <div className={`flex items-center gap-2 text-[9px] mono font-bold uppercase tracking-tight ${idRules.combination ? 'text-green-500' : 'text-dim'}`}>
-                  <span>{idRules.combination ? '✓' : '○'}</span> {t.ruleIdCombination}
-                </div>
-                <div className={`flex items-center gap-2 text-[9px] mono font-bold uppercase tracking-tight ${idRules.alphanumeric ? 'text-green-500' : 'text-dim'}`}>
-                  <span>{idRules.alphanumeric ? '✓' : '○'}</span> {t.ruleIdAlphanumeric}
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <input
-                type="password"
-                placeholder={t.password}
-                required
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                className="w-full bg-secondary border border-theme px-4 py-4 rounded text-sm focus:border-blue-500 outline-none transition-all mono text-primary shadow-inner"
-              />
-              <div className="px-1 space-y-1">
-                <div className={`flex items-center gap-2 text-[9px] mono font-bold uppercase tracking-tight ${pwRules.length ? 'text-green-500' : 'text-dim'}`}>
-                  <span>{pwRules.length ? '✓' : '○'}</span> {t.rulePwLength}
-                </div>
-                <div className={`flex items-center gap-2 text-[9px] mono font-bold uppercase tracking-tight ${pwRules.number ? 'text-green-500' : 'text-dim'}`}>
-                  <span>{pwRules.number ? '✓' : '○'}</span> {t.rulePwNumber}
-                </div>
-                <div className={`flex items-center gap-2 text-[9px] mono font-bold uppercase tracking-tight ${pwRules.special ? 'text-green-500' : 'text-dim'}`}>
-                  <span>{pwRules.special ? '✓' : '○'}</span> {t.rulePwSpecial}
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <input
-                type="password"
-                placeholder={t.confirmPassword}
-                required
-                value={confirmPassword}
-                onChange={e => setConfirmPassword(e.target.value)}
-                className="w-full bg-secondary border border-theme px-4 py-4 rounded text-sm focus:border-blue-500 outline-none transition-all mono text-primary shadow-inner"
-              />
-              {confirmPassword && (
-                <div className={`px-1 flex items-center gap-2 text-[9px] mono font-bold uppercase tracking-tight ${pwRules.match ? 'text-green-500' : 'text-red-500'}`}>
-                  <span>{pwRules.match ? '✓' : '×'}</span> {pwRules.match ? t.pwMatch : t.passwordMismatch}
-                </div>
-              )}
-            </div>
-
-            <button
-              disabled={!isIdValid || !isPwValid || !pwRules.match}
-              className={`w-full py-5 font-black italic tracking-widest text-sm rounded transition-all uppercase shadow-lg ${isIdValid && isPwValid && pwRules.match
-                ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-blue-600/20 active:scale-95'
-                : 'bg-secondary text-dim cursor-not-allowed opacity-50'
-                }`}
-            >
-              {t.verifyCreate}
-            </button>
-          </form>
-          {message.text && (
-            <div className={`text-center py-2 px-4 rounded border text-[10px] mono font-bold uppercase tracking-widest transition-all animate-in fade-in slide-in-from-top-2 ${message.type === 'error' ? 'bg-red-950/20 border-red-500/50 text-red-500' : 'bg-blue-950/20 border-blue-500/50 text-blue-500'
-              }`}>
-              {message.text}
-            </div>
-          )}
-          <div className="text-center">
-            <button onClick={() => changeScreen('login')} className="group flex items-center justify-center gap-2 text-[10px] text-dim font-bold hover:text-primary mono uppercase transition-colors">
-              <span className="text-lg">←</span> {t.existingAccount}
-            </button>
-          </div>
-        </div>
+        <Signup
+          userEmail={userEmail}
+          setUserEmail={setUserEmail}
+          password={password}
+          setPassword={setPassword}
+          confirmPassword={confirmPassword}
+          setConfirmPassword={setConfirmPassword}
+          onSignup={handleSignup}
+          onLoginRedirect={() => changeScreen('login')}
+          t={t}
+          message={message}
+          idRules={idRules}
+          pwRules={pwRules}
+          isIdValid={isIdValid}
+          isPwValid={isPwValid}
+        />
       )}
 
       {screen === 'dashboard' && (
@@ -521,180 +413,30 @@ export default function App() {
       )}
 
       {screen === 'user-info' && (
-        <div className="w-full max-w-[480px] space-y-12 animate-in fade-in duration-500 flex flex-col justify-center min-h-[70vh]">
-          <div className="relative text-center">
-            <button
-              onClick={() => changeScreen(isGuest ? 'login' : 'dashboard')}
-              className="absolute left-0 top-1/2 -translate-y-1/2 group flex items-center gap-2 text-dim hover:text-primary transition-colors"
-            >
-
-              <div className="w-8 h-8 flex items-center justify-center rounded-full border border-theme group-hover:border-theme-strong">←</div>
-              <span className="text-[10px] mono font-bold uppercase tracking-widest hidden sm:inline">{t.back}</span>
-            </button>
-            <h1 className="text-5xl font-black italic tracking-tighter leading-none uppercase">{t.bioMetricMap.split('//')[0]}</h1>
-            <p className="text-[10px] text-blue-500 font-bold uppercase mt-2 tracking-widest">{t.bioMetricMap.split('//')[1] || t.bioMetricMap}</p>
-          </div>
-          <form onSubmit={handleUserInfoSubmit} className="space-y-8">
-            <div className="grid grid-cols-2 gap-6">
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-secondary uppercase mono">{t.height}</label>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={userInfo.height === 0 ? '' : userInfo.height}
-                  onChange={e => handleNumericInput((e.target as HTMLInputElement).value, 'height', 'user')}
-                  className={`w-full bg-transparent border-b-2 py-2 text-2xl mono font-bold outline-none transition-colors ${validationErrors['user-height'] ? 'border-red-500 text-red-500' : 'border-theme focus:border-blue-500'}`}
-                  placeholder="000.00"
-                />
-                {validationErrors['user-height'] === 'exceeded' && <p className="text-[9px] text-red-500 font-bold mono uppercase">{t.valueExceeded}</p>}
-                {validationErrors['user-height'] === 'precision' && <p className="text-[9px] text-red-500 font-bold mono uppercase">{t.invalidPrecision}</p>}
-              </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-secondary uppercase mono">{t.weight}</label>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={userInfo.weight === 0 ? '' : userInfo.weight}
-                  onChange={e => handleNumericInput((e.target as HTMLInputElement).value, 'weight', 'user')}
-                  className={`w-full bg-transparent border-b-2 py-2 text-2xl mono font-bold outline-none transition-colors ${validationErrors['user-weight'] ? 'border-red-500 text-red-500' : 'border-theme focus:border-blue-500'}`}
-                  placeholder="000.00"
-                />
-                {validationErrors['user-weight'] === 'exceeded' && <p className="text-[9px] text-red-500 font-bold mono uppercase">{t.valueExceeded}</p>}
-                {validationErrors['user-weight'] === 'precision' && <p className="text-[9px] text-red-500 font-bold mono uppercase">{t.invalidPrecision}</p>}
-              </div>
-            </div>
-            <div className="space-y-1">
-              <label className="text-[10px] font-bold text-secondary uppercase mono">{t.skeletalMuscle}</label>
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                value={userInfo.skeletalMuscle === 0 ? '' : userInfo.skeletalMuscle}
-                onChange={e => handleNumericInput((e.target as HTMLInputElement).value, 'skeletalMuscle', 'user')}
-                className={`w-full bg-transparent border-b-2 py-2 text-2xl mono font-bold outline-none transition-colors ${validationErrors['user-skeletalMuscle'] ? 'border-red-500 text-red-500' : 'border-theme focus:border-blue-500'}`}
-                placeholder="00.00"
-              />
-              {validationErrors['user-skeletalMuscle'] === 'exceeded' && <p className="text-[9px] text-red-500 font-bold mono uppercase">{t.valueExceeded}</p>}
-              {validationErrors['user-skeletalMuscle'] === 'precision' && <p className="text-[9px] text-red-500 font-bold mono uppercase">{t.invalidPrecision}</p>}
-            </div>
-            <div className="space-y-4">
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-secondary uppercase mono">{t.trainingGoal}</label>
-                <div className="flex gap-2">
-                  {(['hypertrophy', 'endurance', 'strength'] as TrainingGoal[]).map(g => (
-                    <button
-                      key={g}
-                      type="button"
-                      onClick={() => {
-                        setUserInfo({ ...userInfo, goal: g });
-                        trackActivity('Profile', `Selected Goal: ${g}`);
-                      }}
-                      className={`flex-1 py-4 text-[10px] font-black uppercase rounded transition-all border ${userInfo.goal === g ? 'bg-blue-600 text-white border-blue-600 shadow-lg shadow-blue-600/20' : 'bg-transparent text-dim border-theme hover:border-theme-strong'}`}
-                    >
-                      {g === 'hypertrophy' ? t.hypertrophy : g === 'endurance' ? t.endurance : t.strength}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <button
-              disabled={!isProfileComplete}
-              className={`w-full py-5 font-black italic tracking-widest rounded shadow-xl active:scale-[0.98] uppercase transition-all ${isProfileComplete
-                  ? 'bg-blue-600 text-white shadow-blue-600/20 hover:bg-blue-500'
-                  : 'bg-secondary text-dim cursor-not-allowed opacity-50'
-                }`}
-            >
-              {t.syncData}
-            </button>
-            {message.text && (
-              <div className={`text-center py-2 px-4 rounded border text-[10px] mono font-bold uppercase tracking-widest transition-all animate-in fade-in slide-in-from-top-2 ${message.type === 'error' ? 'bg-red-950/20 border-red-500/50 text-red-500' : 'bg-blue-950/20 border-blue-500/50 text-blue-500'
-                }`}>
-                {message.text}
-              </div>
-            )}
-            <button
-              type="button"
-              onClick={() => changeScreen(isGuest ? 'login' : 'dashboard')}
-              className="w-full text-[10px] mono font-bold text-dim hover:text-secondary transition-colors uppercase tracking-[0.4em]"
-            >
-              {t.cancel}
-            </button>
-          </form>
-        </div>
+        <UserInfoForm
+          userInfo={userInfo}
+          onUserInfoSubmit={handleUserInfoSubmit}
+          onNumericInput={handleNumericInput}
+          onGoalChange={(goal) => setUserInfo({ ...userInfo, goal })}
+          onCancel={() => changeScreen(isGuest ? 'login' : 'dashboard')}
+          t={t}
+          validationErrors={validationErrors}
+          isProfileComplete={isProfileComplete}
+          message={message}
+        />
       )}
 
       {screen === 'workout-info' && (
-        <div className="w-full max-w-[480px] space-y-12 animate-in fade-in duration-500 flex flex-col justify-center min-h-[70vh]">
-          <div className="relative text-center">
-            <button
-              onClick={() => changeScreen(isGuest ? 'user-info' : 'dashboard')}
-              className="absolute left-0 top-1/2 -translate-y-1/2 group flex items-center gap-2 text-dim hover:text-primary transition-colors"
-            >
-
-              <div className="w-8 h-8 flex items-center justify-center rounded-full border border-theme group-hover:border-theme-strong">←</div>
-              <span className="text-[10px] mono font-bold uppercase tracking-widest hidden sm:inline">{t.back}</span>
-            </button>
-            <h1 className="text-5xl font-black italic tracking-tighter leading-none uppercase">LOAD CONFIG</h1>
-            <p className="text-[10px] text-red-500 font-bold uppercase mt-2 tracking-widest">{t.loadConfig}</p>
-          </div>
-          <form onSubmit={handleWorkoutSubmit} className="space-y-8">
-            <div className="space-y-1">
-              <label className="text-[10px] font-bold text-secondary uppercase mono">{t.movementSelect}</label>
-              <select
-                value={workoutInfo.exercise}
-                onChange={e => setWorkoutInfo({ ...workoutInfo, exercise: (e.target as HTMLSelectElement).value })}
-                className="w-full bg-secondary border border-theme px-4 py-5 rounded text-sm focus:border-red-600 outline-none appearance-none font-black uppercase italic cursor-pointer hover:border-theme-strong transition-all text-primary"
-              >
-                {exercises.map(ex => (
-                  <option key={ex.exerciseId} value={ex.exerciseName}>{ex.exerciseName.replace('.EXE', '')}.EXE</option>
-                ))}
-                {exercises.length === 0 && <option value="">NO_DATA</option>}
-              </select>
-            </div>
-            <div className="grid grid-cols-2 gap-6">
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-secondary uppercase mono">{t.weight}</label>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={workoutInfo.weight === 0 ? '' : workoutInfo.weight}
-                  onChange={e => handleNumericInput((e.target as HTMLInputElement).value, 'weight', 'workout')}
-                  className={`w-full bg-transparent border-b-2 py-2 text-4xl mono font-bold outline-none transition-colors ${validationErrors['workout-weight'] ? 'border-red-500 text-red-500' : 'border-theme focus:border-red-600'}`}
-                  placeholder="000.00"
-                />
-                {validationErrors['workout-weight'] === 'exceeded' && <p className="text-[9px] text-red-500 font-bold mono uppercase">{t.valueExceeded}</p>}
-                {validationErrors['workout-weight'] === 'precision' && <p className="text-[9px] text-red-500 font-bold mono uppercase">{t.invalidPrecision}</p>}
-              </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-secondary uppercase mono">{t.reps}</label>
-                <input
-                  type="number"
-                  min="1"
-                  step="1"
-                  value={workoutInfo.reps === 0 ? '' : workoutInfo.reps}
-                  onChange={e => handleNumericInput((e.target as HTMLInputElement).value, 'reps', 'workout')}
-                  className={`w-full bg-transparent border-b-2 py-2 text-4xl mono font-bold outline-none transition-colors ${validationErrors['workout-reps'] ? 'border-red-500 text-red-500' : 'border-theme focus:border-red-600'}`}
-                  placeholder="00"
-                />
-                {validationErrors['workout-reps'] === 'exceeded' && <p className="text-[9px] text-red-500 font-bold mono uppercase">{t.valueExceeded.replace('999.99', '999')}</p>}
-                {validationErrors['workout-reps'] === 'precision' && <p className="text-[9px] text-red-500 font-bold mono uppercase">{t.invalidPrecision.replace('2자리', '0자리')}</p>}
-              </div>
-            </div>
-            <button className="w-full bg-red-600 text-white py-6 font-black italic tracking-widest rounded shadow-xl shadow-red-600/30 active:scale-[0.98] uppercase text-lg">
-              {t.execute}
-            </button>
-            <button
-              type="button"
-              onClick={() => changeScreen(isGuest ? 'user-info' : 'dashboard')}
-              className="w-full text-[10px] mono font-bold text-dim hover:text-secondary transition-colors uppercase tracking-[0.4em]"
-            >
-              {t.abort}
-            </button>
-          </form>
-        </div>
+        <WorkoutConfig
+          workoutInfo={workoutInfo}
+          setWorkoutInfo={setWorkoutInfo}
+          onWorkoutSubmit={handleWorkoutSubmit}
+          onNumericInput={handleNumericInput}
+          onCancel={() => changeScreen(isGuest ? 'user-info' : 'dashboard')}
+          exercises={exercises}
+          t={t}
+          validationErrors={validationErrors}
+        />
       )}
 
       {screen === 'visualizer' && calculatedTempo && (
