@@ -6485,3 +6485,290 @@ This generated password is for development use only. Your security configuration
 (BaseJdbcLogger.java:135) - ==>  Preparing: SELECT recordId, userId, exercise, weight, reps, setCount, eccentric, pause, concentric, totalDuration, workoutDate FROM workoutRecords WHERE userId = ? ORDER BY workoutDate DESC
 (BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
 (BaseJdbcLogger.java:135) - <==      Total: 2
+(PropertySourcesPropertyResolver.java:116) - Found key 'spring.application.name' in PropertySource 'configurationProperties' with value of type String
+(StartupInfoLogger.java:54) - Starting TempoTempoApplication using Java 17.0.12 with PID 12184 (C:\web_study\STS4-workspace\TempoTempo\bin\main started by windows10 in C:\web_study\STS4-workspace\TempoTempo)
+(StartupInfoLogger.java:55) - Running with Spring Boot v4.0.2, Spring v7.0.3
+(SpringApplication.java:652) - No active profile set, falling back to 1 default profile: "default"
+(TomcatWebServer.java:114) - Tomcat initialized with port 8081 (http)
+(DirectJDKLog.java:168) - Initializing ProtocolHandler ["http-nio-8081"]
+(DirectJDKLog.java:168) - Starting service [Tomcat]
+(DirectJDKLog.java:168) - Starting Servlet engine: [Apache Tomcat/11.0.15]
+(WebApplicationContextInitializer.java:77) - Root WebApplicationContext: initialization completed in 950 ms
+(UserDetailsServiceAutoConfiguration.java:83) - 
+
+Using generated security password: acfacf45-d8ae-4e1d-b381-d960b7950aa1
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+(InitializeUserDetailsBeanManagerConfigurer.java:110) - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/favicon.ico]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/index.html]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/*.png]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/manifest.json]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/css/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/js/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/error]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WelcomePageHandlerMapping.java:60) - Adding welcome page: class path resource [static/index.html]
+(DirectJDKLog.java:168) - Starting ProtocolHandler ["http-nio-8081"]
+(TomcatWebServer.java:240) - Tomcat started on port 8081 (http) with context path '/'
+(StartupInfoLogger.java:60) - Started TempoTempoApplication in 2.259 seconds (process running for 2.826)
+(DirectJDKLog.java:168) - Initializing Spring DispatcherServlet 'dispatcherServlet'
+(FrameworkServlet.java:523) - Initializing Servlet 'dispatcherServlet'
+(FrameworkServlet.java:545) - Completed initialization in 2 ms
+(UserController.java:28) - 로그인 시도 - ID: rkdgur2016, 비번입력여부: true
+(HikariDataSource.java:109) - HikariPool-1 - Starting...
+(HikariPool.java:580) - HikariPool-1 - Added connection org.mariadb.jdbc.Connection@3e4e1b26
+(HikariDataSource.java:122) - HikariPool-1 - Start completed.
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT u.userId, u.password, u.name, u.userState, u.subscribeState, u.grade, u.height, u.weight, u.skeletalMuscle, u.age, u.gender, u.level, u.goal FROM users u WHERE u.userId = ?
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(UserController.java:35) - DB 사용자 조회 성공 - ID: rkdgur2016, DB비번(해시)존재여부: true
+(UserController.java:39) - 비밀번호 대조 결과: true
+(UserController.java:43) - 로그인 성공 : rkdgur2016
+(WorkoutController.java:52) - 운동 기록 조회 시도 : userId = rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT recordId, userId, exercise, weight, reps, setCount, eccentric, pause, concentric, totalDuration, workoutDate FROM workoutRecords WHERE userId = ? ORDER BY workoutDate DESC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 2
+(StatsService.java:20) - getVolumeStats() : rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT DATE_FORMAT(workoutDate, '%b') as label, SUM(weight * reps) as value FROM workoutRecords WHERE userId = ? AND workoutDate >= DATE_SUB(NOW(), INTERVAL 1 YEAR) GROUP BY DATE_FORMAT(workoutDate, '%Y-%m') ORDER BY workoutDate ASC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(StatsService.java:39) - getConsistencyStats() : rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT DATE_FORMAT(workoutDate, '%m-%u') as label, COUNT(DISTINCT DATE(workoutDate)) as value FROM workoutRecords WHERE userId = ? AND workoutDate >= DATE_SUB(NOW(), INTERVAL 4 WEEK) GROUP BY label ORDER BY label ASC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(StatsService.java:67) - getExerciseAccuracy() : rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT exercise as label, AVG(CASE WHEN totalDuration > 0 THEN 95 ELSE 0 END) as value FROM workoutRecords WHERE userId = ? AND workoutDate >= DATE_SUB(NOW(), INTERVAL 3 MONTH) GROUP BY exercise LIMIT 7
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(StatsService.java:20) - getVolumeStats() : rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT DATE_FORMAT(workoutDate, '%b') as label, SUM(weight * reps) as value FROM workoutRecords WHERE userId = ? AND workoutDate >= DATE_SUB(NOW(), INTERVAL 1 YEAR) GROUP BY DATE_FORMAT(workoutDate, '%Y-%m') ORDER BY workoutDate ASC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(StatsService.java:39) - getConsistencyStats() : rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT DATE_FORMAT(workoutDate, '%m-%u') as label, COUNT(DISTINCT DATE(workoutDate)) as value FROM workoutRecords WHERE userId = ? AND workoutDate >= DATE_SUB(NOW(), INTERVAL 4 WEEK) GROUP BY label ORDER BY label ASC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(StatsService.java:67) - getExerciseAccuracy() : rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT exercise as label, AVG(CASE WHEN totalDuration > 0 THEN 95 ELSE 0 END) as value FROM workoutRecords WHERE userId = ? AND workoutDate >= DATE_SUB(NOW(), INTERVAL 3 MONTH) GROUP BY exercise LIMIT 7
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(StatsService.java:93) - getActivityHeatmap() : rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT DATE_FORMAT(workoutDate, '%Y-%m-%d') as date, COUNT(*) as count FROM workoutRecords WHERE userId = ? GROUP BY DATE_FORMAT(workoutDate, '%Y-%m-%d')
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(WorkoutController.java:52) - 운동 기록 조회 시도 : userId = rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT recordId, userId, exercise, weight, reps, setCount, eccentric, pause, concentric, totalDuration, workoutDate FROM workoutRecords WHERE userId = ? ORDER BY workoutDate DESC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 2
+(StatsService.java:20) - getVolumeStats() : rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT DATE_FORMAT(workoutDate, '%b') as label, SUM(weight * reps) as value FROM workoutRecords WHERE userId = ? AND workoutDate >= DATE_SUB(NOW(), INTERVAL 1 YEAR) GROUP BY DATE_FORMAT(workoutDate, '%Y-%m') ORDER BY workoutDate ASC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(StatsService.java:39) - getConsistencyStats() : rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT DATE_FORMAT(workoutDate, '%m-%u') as label, COUNT(DISTINCT DATE(workoutDate)) as value FROM workoutRecords WHERE userId = ? AND workoutDate >= DATE_SUB(NOW(), INTERVAL 4 WEEK) GROUP BY label ORDER BY label ASC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(StatsService.java:67) - getExerciseAccuracy() : rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT exercise as label, AVG(CASE WHEN totalDuration > 0 THEN 95 ELSE 0 END) as value FROM workoutRecords WHERE userId = ? AND workoutDate >= DATE_SUB(NOW(), INTERVAL 3 MONTH) GROUP BY exercise LIMIT 7
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(AbstractContextLoader.java:271) - Could not detect default resource locations for test class [com.web.tempo.TempoTempoApplicationTests]: no resource found for suffixes {-context.xml, Context.groovy}.
+(AnnotationConfigContextLoaderUtils.java:83) - Could not detect default configuration classes for test class [com.web.tempo.TempoTempoApplicationTests]: TempoTempoApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+(ClassPathScanningCandidateComponentProvider.java:470) - Identified candidate component class: file [C:\web_study\STS4-workspace\TempoTempo\build\classes\java\main\com\web\tempo\TempoTempoApplication.class]
+(SpringBootTestContextBootstrapper.java:211) - Found @SpringBootConfiguration com.web.tempo.TempoTempoApplication for test class com.web.tempo.TempoTempoApplicationTests
+(TestContextFailureHandler.java:43) - Skipping candidate TestExecutionListener [org.springframework.test.context.observation.MicrometerObservationRegistryTestExecutionListener] due to a missing dependency. Specify custom TestExecutionListener classes or make the default TestExecutionListener classes and their required dependencies available. Offending class: io.micrometer.context.ThreadLocalAccessor. MicrometerObservationRegistryTestExecutionListener requires io.micrometer:micrometer-observation:1.10.8 or higher and io.micrometer:context-propagation:1.0.3 or higher.
+(PropertySourcesPropertyResolver.java:116) - Found key 'spring.application.name' in PropertySource 'configurationProperties' with value of type String
+(StartupInfoLogger.java:54) - Starting TempoTempoApplicationTests using Java 17.0.12 with PID 14756 (started by windows10 in C:\web_study\STS4-workspace\TempoTempo)
+(StartupInfoLogger.java:55) - Running with Spring Boot v4.0.2, Spring v7.0.3
+(SpringApplication.java:652) - No active profile set, falling back to 1 default profile: "default"
+(UserDetailsServiceAutoConfiguration.java:83) - 
+
+Using generated security password: 2505ff5e-1c24-4e27-90a3-40db84dd841e
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+(InitializeUserDetailsBeanManagerConfigurer.java:110) - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/favicon.ico]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/index.html]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/*.png]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/manifest.json]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/css/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/js/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/error]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WelcomePageHandlerMapping.java:60) - Adding welcome page: class path resource [static/index.html]
+(StartupInfoLogger.java:60) - Started TempoTempoApplicationTests in 1.691 seconds (process running for 2.689)
+(AbstractContextLoader.java:271) - Could not detect default resource locations for test class [com.web.tempo.TempoTempoApplicationTests]: no resource found for suffixes {-context.xml, Context.groovy}.
+(AnnotationConfigContextLoaderUtils.java:83) - Could not detect default configuration classes for test class [com.web.tempo.TempoTempoApplicationTests]: TempoTempoApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+(ClassPathScanningCandidateComponentProvider.java:470) - Identified candidate component class: file [C:\web_study\STS4-workspace\TempoTempo\build\classes\java\main\com\web\tempo\TempoTempoApplication.class]
+(SpringBootTestContextBootstrapper.java:211) - Found @SpringBootConfiguration com.web.tempo.TempoTempoApplication for test class com.web.tempo.TempoTempoApplicationTests
+(TestContextFailureHandler.java:43) - Skipping candidate TestExecutionListener [org.springframework.test.context.observation.MicrometerObservationRegistryTestExecutionListener] due to a missing dependency. Specify custom TestExecutionListener classes or make the default TestExecutionListener classes and their required dependencies available. Offending class: io.micrometer.context.ThreadLocalAccessor. MicrometerObservationRegistryTestExecutionListener requires io.micrometer:micrometer-observation:1.10.8 or higher and io.micrometer:context-propagation:1.0.3 or higher.
+(PropertySourcesPropertyResolver.java:116) - Found key 'spring.application.name' in PropertySource 'configurationProperties' with value of type String
+(StartupInfoLogger.java:54) - Starting TempoTempoApplicationTests using Java 17.0.12 with PID 19264 (started by windows10 in C:\web_study\STS4-workspace\TempoTempo)
+(StartupInfoLogger.java:55) - Running with Spring Boot v4.0.2, Spring v7.0.3
+(SpringApplication.java:652) - No active profile set, falling back to 1 default profile: "default"
+(UserDetailsServiceAutoConfiguration.java:83) - 
+
+Using generated security password: e03653be-2534-40da-bba0-3761bdc9150d
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+(InitializeUserDetailsBeanManagerConfigurer.java:110) - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/favicon.ico]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/index.html]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/*.png]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/manifest.json]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/css/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/js/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/error]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WelcomePageHandlerMapping.java:60) - Adding welcome page: class path resource [static/index.html]
+(StartupInfoLogger.java:60) - Started TempoTempoApplicationTests in 1.658 seconds (process running for 2.667)
+(AbstractContextLoader.java:271) - Could not detect default resource locations for test class [com.web.tempo.TempoTempoApplicationTests]: no resource found for suffixes {-context.xml, Context.groovy}.
+(AnnotationConfigContextLoaderUtils.java:83) - Could not detect default configuration classes for test class [com.web.tempo.TempoTempoApplicationTests]: TempoTempoApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+(ClassPathScanningCandidateComponentProvider.java:470) - Identified candidate component class: file [C:\web_study\STS4-workspace\TempoTempo\build\classes\java\main\com\web\tempo\TempoTempoApplication.class]
+(SpringBootTestContextBootstrapper.java:211) - Found @SpringBootConfiguration com.web.tempo.TempoTempoApplication for test class com.web.tempo.TempoTempoApplicationTests
+(TestContextFailureHandler.java:43) - Skipping candidate TestExecutionListener [org.springframework.test.context.observation.MicrometerObservationRegistryTestExecutionListener] due to a missing dependency. Specify custom TestExecutionListener classes or make the default TestExecutionListener classes and their required dependencies available. Offending class: io.micrometer.context.ThreadLocalAccessor. MicrometerObservationRegistryTestExecutionListener requires io.micrometer:micrometer-observation:1.10.8 or higher and io.micrometer:context-propagation:1.0.3 or higher.
+(PropertySourcesPropertyResolver.java:116) - Found key 'spring.application.name' in PropertySource 'configurationProperties' with value of type String
+(StartupInfoLogger.java:54) - Starting TempoTempoApplicationTests using Java 17.0.12 with PID 33988 (started by windows10 in C:\web_study\STS4-workspace\TempoTempo)
+(StartupInfoLogger.java:55) - Running with Spring Boot v4.0.2, Spring v7.0.3
+(SpringApplication.java:652) - No active profile set, falling back to 1 default profile: "default"
+(UserDetailsServiceAutoConfiguration.java:83) - 
+
+Using generated security password: 092bada4-85b8-4918-93eb-27c92cda68a6
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+(InitializeUserDetailsBeanManagerConfigurer.java:110) - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/favicon.ico]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/index.html]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/*.png]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/manifest.json]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/css/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/js/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/error]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WelcomePageHandlerMapping.java:60) - Adding welcome page: class path resource [static/index.html]
+(StartupInfoLogger.java:60) - Started TempoTempoApplicationTests in 1.562 seconds (process running for 2.522)
+(AbstractContextLoader.java:271) - Could not detect default resource locations for test class [com.web.tempo.TempoTempoApplicationTests]: no resource found for suffixes {-context.xml, Context.groovy}.
+(AnnotationConfigContextLoaderUtils.java:83) - Could not detect default configuration classes for test class [com.web.tempo.TempoTempoApplicationTests]: TempoTempoApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+(ClassPathScanningCandidateComponentProvider.java:470) - Identified candidate component class: file [C:\web_study\STS4-workspace\TempoTempo\build\classes\java\main\com\web\tempo\TempoTempoApplication.class]
+(SpringBootTestContextBootstrapper.java:211) - Found @SpringBootConfiguration com.web.tempo.TempoTempoApplication for test class com.web.tempo.TempoTempoApplicationTests
+(TestContextFailureHandler.java:43) - Skipping candidate TestExecutionListener [org.springframework.test.context.observation.MicrometerObservationRegistryTestExecutionListener] due to a missing dependency. Specify custom TestExecutionListener classes or make the default TestExecutionListener classes and their required dependencies available. Offending class: io.micrometer.context.ThreadLocalAccessor. MicrometerObservationRegistryTestExecutionListener requires io.micrometer:micrometer-observation:1.10.8 or higher and io.micrometer:context-propagation:1.0.3 or higher.
+(PropertySourcesPropertyResolver.java:116) - Found key 'spring.application.name' in PropertySource 'configurationProperties' with value of type String
+(StartupInfoLogger.java:54) - Starting TempoTempoApplicationTests using Java 17.0.12 with PID 28200 (started by windows10 in C:\web_study\STS4-workspace\TempoTempo)
+(StartupInfoLogger.java:55) - Running with Spring Boot v4.0.2, Spring v7.0.3
+(SpringApplication.java:652) - No active profile set, falling back to 1 default profile: "default"
+(UserDetailsServiceAutoConfiguration.java:83) - 
+
+Using generated security password: 72fd5549-cd40-434c-b834-e5eb9badc390
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+(InitializeUserDetailsBeanManagerConfigurer.java:110) - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/favicon.ico]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/index.html]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/*.png]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/manifest.json]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/css/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/js/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/error]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WelcomePageHandlerMapping.java:60) - Adding welcome page: class path resource [static/index.html]
+(StartupInfoLogger.java:60) - Started TempoTempoApplicationTests in 1.552 seconds (process running for 2.553)
+(AbstractContextLoader.java:271) - Could not detect default resource locations for test class [com.web.tempo.TempoTempoApplicationTests]: no resource found for suffixes {-context.xml, Context.groovy}.
+(AnnotationConfigContextLoaderUtils.java:83) - Could not detect default configuration classes for test class [com.web.tempo.TempoTempoApplicationTests]: TempoTempoApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+(ClassPathScanningCandidateComponentProvider.java:470) - Identified candidate component class: file [C:\web_study\STS4-workspace\TempoTempo\build\classes\java\main\com\web\tempo\TempoTempoApplication.class]
+(SpringBootTestContextBootstrapper.java:211) - Found @SpringBootConfiguration com.web.tempo.TempoTempoApplication for test class com.web.tempo.TempoTempoApplicationTests
+(TestContextFailureHandler.java:43) - Skipping candidate TestExecutionListener [org.springframework.test.context.observation.MicrometerObservationRegistryTestExecutionListener] due to a missing dependency. Specify custom TestExecutionListener classes or make the default TestExecutionListener classes and their required dependencies available. Offending class: io.micrometer.context.ThreadLocalAccessor. MicrometerObservationRegistryTestExecutionListener requires io.micrometer:micrometer-observation:1.10.8 or higher and io.micrometer:context-propagation:1.0.3 or higher.
+(PropertySourcesPropertyResolver.java:116) - Found key 'spring.application.name' in PropertySource 'configurationProperties' with value of type String
+(StartupInfoLogger.java:54) - Starting TempoTempoApplicationTests using Java 17.0.12 with PID 31156 (started by windows10 in C:\web_study\STS4-workspace\TempoTempo)
+(StartupInfoLogger.java:55) - Running with Spring Boot v4.0.2, Spring v7.0.3
+(SpringApplication.java:652) - No active profile set, falling back to 1 default profile: "default"
+(UserDetailsServiceAutoConfiguration.java:83) - 
+
+Using generated security password: d38b5dcd-d6d1-4484-8004-f2c832b00cb7
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+(InitializeUserDetailsBeanManagerConfigurer.java:110) - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/favicon.ico]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/index.html]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/*.png]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/manifest.json]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/css/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/js/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/error]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WelcomePageHandlerMapping.java:60) - Adding welcome page: class path resource [static/index.html]
+(StartupInfoLogger.java:60) - Started TempoTempoApplicationTests in 1.584 seconds (process running for 2.584)
+(AbstractContextLoader.java:271) - Could not detect default resource locations for test class [com.web.tempo.TempoTempoApplicationTests]: no resource found for suffixes {-context.xml, Context.groovy}.
+(AnnotationConfigContextLoaderUtils.java:83) - Could not detect default configuration classes for test class [com.web.tempo.TempoTempoApplicationTests]: TempoTempoApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+(ClassPathScanningCandidateComponentProvider.java:470) - Identified candidate component class: file [C:\web_study\STS4-workspace\TempoTempo\build\classes\java\main\com\web\tempo\TempoTempoApplication.class]
+(SpringBootTestContextBootstrapper.java:211) - Found @SpringBootConfiguration com.web.tempo.TempoTempoApplication for test class com.web.tempo.TempoTempoApplicationTests
+(TestContextFailureHandler.java:43) - Skipping candidate TestExecutionListener [org.springframework.test.context.observation.MicrometerObservationRegistryTestExecutionListener] due to a missing dependency. Specify custom TestExecutionListener classes or make the default TestExecutionListener classes and their required dependencies available. Offending class: io.micrometer.context.ThreadLocalAccessor. MicrometerObservationRegistryTestExecutionListener requires io.micrometer:micrometer-observation:1.10.8 or higher and io.micrometer:context-propagation:1.0.3 or higher.
+(PropertySourcesPropertyResolver.java:116) - Found key 'spring.application.name' in PropertySource 'configurationProperties' with value of type String
+(StartupInfoLogger.java:54) - Starting TempoTempoApplicationTests using Java 17.0.12 with PID 19620 (started by windows10 in C:\web_study\STS4-workspace\TempoTempo)
+(StartupInfoLogger.java:55) - Running with Spring Boot v4.0.2, Spring v7.0.3
+(SpringApplication.java:652) - No active profile set, falling back to 1 default profile: "default"
+(UserDetailsServiceAutoConfiguration.java:83) - 
+
+Using generated security password: c44c2108-f62d-4a1c-b106-5d746bb3b298
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+(InitializeUserDetailsBeanManagerConfigurer.java:110) - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/favicon.ico]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/index.html]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/*.png]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/manifest.json]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/css/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/js/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/error]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WelcomePageHandlerMapping.java:60) - Adding welcome page: class path resource [static/index.html]
+(StartupInfoLogger.java:60) - Started TempoTempoApplicationTests in 1.619 seconds (process running for 2.586)
+(AbstractContextLoader.java:271) - Could not detect default resource locations for test class [com.web.tempo.TempoTempoApplicationTests]: no resource found for suffixes {-context.xml, Context.groovy}.
+(AnnotationConfigContextLoaderUtils.java:83) - Could not detect default configuration classes for test class [com.web.tempo.TempoTempoApplicationTests]: TempoTempoApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+(ClassPathScanningCandidateComponentProvider.java:470) - Identified candidate component class: file [C:\web_study\STS4-workspace\TempoTempo\build\classes\java\main\com\web\tempo\TempoTempoApplication.class]
+(SpringBootTestContextBootstrapper.java:211) - Found @SpringBootConfiguration com.web.tempo.TempoTempoApplication for test class com.web.tempo.TempoTempoApplicationTests
+(TestContextFailureHandler.java:43) - Skipping candidate TestExecutionListener [org.springframework.test.context.observation.MicrometerObservationRegistryTestExecutionListener] due to a missing dependency. Specify custom TestExecutionListener classes or make the default TestExecutionListener classes and their required dependencies available. Offending class: io.micrometer.context.ThreadLocalAccessor. MicrometerObservationRegistryTestExecutionListener requires io.micrometer:micrometer-observation:1.10.8 or higher and io.micrometer:context-propagation:1.0.3 or higher.
+(PropertySourcesPropertyResolver.java:116) - Found key 'spring.application.name' in PropertySource 'configurationProperties' with value of type String
+(StartupInfoLogger.java:54) - Starting TempoTempoApplicationTests using Java 17.0.12 with PID 35628 (started by windows10 in C:\web_study\STS4-workspace\TempoTempo)
+(StartupInfoLogger.java:55) - Running with Spring Boot v4.0.2, Spring v7.0.3
+(SpringApplication.java:652) - No active profile set, falling back to 1 default profile: "default"
+(UserDetailsServiceAutoConfiguration.java:83) - 
+
+Using generated security password: 0a031681-2026-44dc-a5de-3f2b3acb1593
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+(InitializeUserDetailsBeanManagerConfigurer.java:110) - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/favicon.ico]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/index.html]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/*.png]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/manifest.json]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/css/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/js/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/error]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WelcomePageHandlerMapping.java:60) - Adding welcome page: class path resource [static/index.html]
+(StartupInfoLogger.java:60) - Started TempoTempoApplicationTests in 1.667 seconds (process running for 2.659)

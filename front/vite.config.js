@@ -12,6 +12,7 @@ export default defineConfig({
     outDir: "../src/main/resources/static",
     emptyOutDir: true,
   },
+  base: "/",
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
