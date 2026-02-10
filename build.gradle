@@ -36,12 +36,14 @@ dependencies {
 	implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:4.0.1'
 	testImplementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter-test:4.0.1'
 	
-	// LOG4J2
+	// LOG4J2 (기본 Logback과 충돌 방지를 위해 로깅 스타터 제외 필요)
 	implementation 'org.springframework.boot:spring-boot-starter-log4j2'
 	
-	configurations.all {
-        exclude group: 'org.apache.logging.log4j', module: 'log4j-slf4j2-impl'
-    }
+	configurations {
+		all {
+			exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+		}
+	}
 	
 	// lombok
 	compileOnly 'org.projectlombok:lombok'
@@ -55,7 +57,6 @@ dependencies {
 	
 	//Security
 	implementation 'org.springframework.boot:spring-boot-starter-security'
-	implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
 }
 
 tasks.named('test') {

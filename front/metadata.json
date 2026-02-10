@@ -1,5 +1,0 @@
-{
-  "name": "TempoTempo",
-  "description": "A high-precision fitness application designed to conduct your workout tempo through visual animations and metronome sounds, optimizing Time Under Tension (TUT) based on your body metrics.",
-  "requestFramePermissions": []
-}

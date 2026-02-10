@@ -15,7 +15,7 @@ import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/user")
+@RequestMapping("/api/user")
 @RequiredArgsConstructor
 public class UserController implements Logging {
 
@@ -77,17 +77,32 @@ public class UserController implements Logging {
 	}
 
 	@PostMapping("/register")
-	public ResponseEntity<String> register(@RequestBody UserDTO user) throws SQLException {
+	public ResponseEntity<String> register(@RequestBody UserDTO user) {
 		log.debug("회원가입 시도 : {}", user);
 
-		String hashPwd = passwordEncoder.encode(user.getPassword());
-		user.setPassword(hashPwd);
-		int result = userServiceInterface.doRegister(user);
+		try {
+			// 아이디 중복 체크 추가
+			if (userServiceInterface.duplicateCheck(user.getUserId()) > 0) {
+				return ResponseEntity.status(HttpStatus.CONFLICT).body("이미 사용 중인 아이디입니다.");
+			}
 
-		if (result == 1) {
-			return ResponseEntity.status(HttpStatus.CREATED).body("계정 생성 성공");
-		} else {
-			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("계정 생성 실패");
+			if (user.getPassword() == null || user.getPassword().isEmpty()) {
+				return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("비밀번호는 필수 입력 항목입니다.");
+			}
+
+			String hashPwd = passwordEncoder.encode(user.getPassword());
+			user.setPassword(hashPwd);
+			int result = userServiceInterface.doRegister(user);
+
+			if (result == 1) {
+				return ResponseEntity.status(HttpStatus.CREATED).body("계정 생성 성공");
+			} else {
+				return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("계정 생성 실패");
+			}
+		} catch (Exception e) {
+			log.error("회원가입 중 오류 발생", e);
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.body("서버 오류가 발생했습니다: " + e.getMessage());
 		}
 	}
 

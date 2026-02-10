@@ -15,16 +15,19 @@ public class WorkoutService implements WorkoutServiceInterface {
 
     @Override
     public int doUpdate(WorkoutDTO inVO) throws SQLException {
+        log.debug("doUpdate() : " + inVO);
         return workoutMapper.doUpdate(inVO);
     }
 
     @Override
     public int doDelete(WorkoutDTO inVO) throws SQLException {
+        log.debug("doDelete() : " + inVO);
         return workoutMapper.doDelete(inVO);
     }
 
     @Override
     public int doSave(WorkoutDTO inVO) throws SQLException {
+        log.debug("doSave() : " + inVO);
         return workoutMapper.doSave(inVO);
     }
 

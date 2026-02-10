@@ -19,7 +19,7 @@ import com.web.tempo.service.WorkoutServiceInterface;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/workout")
+@RequestMapping("/api/workout")
 @RequiredArgsConstructor
 public class WorkoutController implements Logging {
 

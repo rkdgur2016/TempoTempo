@@ -11,7 +11,7 @@ import com.web.tempo.service.ExerciseServiceInterface;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/admin/exercise")
+@RequestMapping("/api/admin/exercise")
 @RequiredArgsConstructor
 public class ExerciseController implements Logging {
 

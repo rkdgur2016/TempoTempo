@@ -17,6 +17,7 @@ public class StatsService implements StatsServiceInterface {
 
     @Override
     public StatsDTO getVolumeStats(String userId) throws SQLException {
+        log.debug("getVolumeStats() : " + userId);
         List<Map<String, Object>> rawData = statsMapper.getMonthlyVolume(userId);
 
         List<String> labels = new ArrayList<>();
@@ -35,6 +36,7 @@ public class StatsService implements StatsServiceInterface {
 
     @Override
     public List<Map<String, Object>> getActivityHeatmap(String userId) throws SQLException {
+        log.debug("getActivityHeatmap() : " + userId);
         return statsMapper.getDailyActivity(userId);
     }
 }

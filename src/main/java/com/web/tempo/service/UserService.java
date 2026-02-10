@@ -6,27 +6,31 @@ import org.springframework.stereotype.Service;
 
 import com.web.tempo.domain.UserDTO;
 import com.web.tempo.mapper.UserMapper;
+import com.web.tempo.primary.Logging;
 
 import lombok.RequiredArgsConstructor;
 
 @Service("UserService")
 @RequiredArgsConstructor
-public class UserService implements UserServiceInterface {
+public class UserService implements UserServiceInterface, Logging {
 
 	public final UserMapper userMapper;
 
 	@Override
 	public int doUpdate(UserDTO inVO) throws SQLException {
+		log.debug("doUpdate() : " + inVO);
 		return userMapper.doUpdate(inVO);
 	}
 
 	@Override
 	public int doDelete(UserDTO inVO) throws SQLException {
+		log.debug("doDelete() : " + inVO);
 		return userMapper.doDelete(inVO);
 	}
 
 	@Override
 	public int doSave(UserDTO inVO) throws SQLException {
+		log.debug("doSave() : " + inVO);
 		return userMapper.doSave(inVO);
 	}
 

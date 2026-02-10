@@ -12,7 +12,7 @@ import com.web.tempo.service.StatsServiceInterface;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/stats")
+@RequestMapping("/api/stats")
 @RequiredArgsConstructor
 public class StatsController implements Logging {
 
