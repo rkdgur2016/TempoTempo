@@ -14,6 +14,30 @@
         ORDER BY workoutDate ASC
     </select>
 
+    <!-- 주간 수행 일관성 통계 (최근 4주간 주차별 빈도) -->
+    <select id="getConsistencyStats" parameterType="String" resultType="java.util.LinkedHashMap">
+        SELECT 
+            DATE_FORMAT(workoutDate, '%m-%u') as label,
+            COUNT(DISTINCT DATE(workoutDate)) as value
+        FROM workoutRecords
+        WHERE userId = #{userId}
+          AND workoutDate >= DATE_SUB(NOW(), INTERVAL 4 WEEK)
+        GROUP BY label
+        ORDER BY label ASC
+    </select>
+
+    <!-- 종목별 상세 정확도 (임시 수치 - 추후 TUT 밸런스 데이터 연동) -->
+    <select id="getExerciseAccuracy" parameterType="String" resultType="java.util.LinkedHashMap">
+        SELECT 
+            exercise as label,
+            AVG(CASE WHEN totalDuration > 0 THEN 95 ELSE 0 END) as value
+        FROM workoutRecords
+        WHERE userId = #{userId}
+          AND workoutDate >= DATE_SUB(NOW(), INTERVAL 3 MONTH)
+        GROUP BY exercise
+        LIMIT 7
+    </select>
+
     <!-- 날짜별 활동 빈도 (Heatmap용) -->
     <select id="getDailyActivity" parameterType="String" resultType="java.util.LinkedHashMap">
         SELECT 

@@ -14,6 +14,16 @@ public interface StatsServiceInterface extends Logging {
     StatsDTO getVolumeStats(String userId) throws SQLException;
 
     /**
+     * 수행 일관성 통계
+     */
+    StatsDTO getConsistencyStats(String userId) throws SQLException;
+
+    /**
+     * 종목별 수행 정확도 통계
+     */
+    StatsDTO getExerciseAccuracy(String userId) throws SQLException;
+
+    /**
      * 날짜별 활동 히트맵 데이터
      */
     List<Map<String, Object>> getActivityHeatmap(String userId) throws SQLException;

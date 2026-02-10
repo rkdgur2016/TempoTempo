@@ -33,6 +33,7 @@ public class SecurityConfig {
                                                 // 2. 공통 API 및 OAuth2 관련 경로 허용
                                                 .requestMatchers("/api/user/login", "/api/user/register",
                                                                 "/api/user/duplicationCheck", "/api/user/updateBioData",
+                                                                "/api/workout/**", "/api/stats/**",
                                                                 "/login/**")
                                                 .permitAll()
                                                 .anyRequest().authenticated())

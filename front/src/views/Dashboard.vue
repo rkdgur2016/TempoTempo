@@ -15,9 +15,7 @@ const store = useAppStore()
 const activeDetail = ref(null)
 
 const isPremiumUser = computed(() => {
-  // DEBUG ONLY - REMOVE FOR PRODUCTION
-  return true; 
-  // return store.userInfo?.subscribeState === '1'
+  return store.userInfo?.subscribeState === 1
 })
 
 const handleExpand = (detailKey) => {
@@ -40,6 +38,8 @@ const mockRecentSessions = [
 
 const recentSessionsData = ref([])
 const volumeStats = ref({ weekly: '0', delta: 'INIT' })
+const consistencyStats = ref({ value: '0', delta: 'INIT' })
+const performanceStats = ref({ value: '0', delta: 'INIT' })
 
 onMounted(async () => {
   if (store.loggedInEmail) {
@@ -55,7 +55,7 @@ const fetchDashboardData = async () => {
       const history = await historyRes.json()
       recentSessionsData.value = history.slice(0, 3).map(log => ({
         type: log.exercise,
-        date: log.writeDate ? log.writeDate.split('T')[0] : 'N/A',
+        date: log.workoutDate ? log.workoutDate.split(' ')[0] : 'N/A',
         reps: `${log.weight}kg x ${log.reps}`,
         status: store.t.optimalTempo
       }))
@@ -65,11 +65,28 @@ const fetchDashboardData = async () => {
     const volumeRes = await fetch(`/api/stats/volume?userId=${store.loggedInEmail}`)
     if (volumeRes.ok) {
       const stats = await volumeRes.json()
-      //StatsDTO 구조에 맞춰 weeklyVolume 매핑 (백엔드 구현에 따라 조정 필요)
-      if (stats && stats.labels && stats.labels.length > 0) {
+      if (stats && stats.data && stats.data.length > 0) {
           const lastVolume = stats.data[stats.data.length - 1];
           volumeStats.value.weekly = lastVolume.toLocaleString();
+          // 볼륨 델타 로직 (임시: 양수면 UP, 음수면 DOWN)
+          volumeStats.value.delta = stats.data.length > 1 && lastVolume > stats.data[stats.data.length-2] ? 'UP' : 'STABLE';
       }
+    }
+
+    // 3. 일관성 통계 가져오기
+    const consistencyRes = await fetch(`/api/stats/consistency?userId=${store.loggedInEmail}`)
+    if (consistencyRes.ok) {
+      const stats = await consistencyRes.json()
+      consistencyStats.value.value = stats.summaryValue || '0';
+      consistencyStats.value.delta = stats.delta || 'STABLE';
+    }
+
+    // 4. 퍼포먼스 정확도 가져오기
+    const accuracyRes = await fetch(`/api/stats/accuracy?userId=${store.loggedInEmail}`)
+    if (accuracyRes.ok) {
+      const stats = await accuracyRes.json()
+      performanceStats.value.value = stats.summaryValue || '0';
+      performanceStats.value.delta = stats.delta || 'STABLE';
     }
   } catch (error) {
     console.error('Dashboard data fetch failed:', error)
@@ -107,11 +124,11 @@ const editProfile = () => {
             @click="handleExpand('volume')" :t="store.t"
           />
           <StatCard
-            :label="store.t.consistency" value="98.4" unit="%" delta="STABLE" color="text-blue-500"
+            :label="store.t.consistency" :value="consistencyStats.value" unit="%" :delta="consistencyStats.delta" color="text-blue-500"
             @click="handleExpand('consistency')" :t="store.t"
           />
           <StatCard
-            :label="store.t.performanceIndex" value="1.42" unit="ratio" delta="UP" color="text-primary"
+            :label="store.t.performanceIndex" :value="performanceStats.value" unit="acc" :delta="performanceStats.delta" color="text-primary"
             @click="handleExpand('power')" :t="store.t"
           />
         </div>

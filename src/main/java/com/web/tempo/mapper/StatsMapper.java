@@ -15,6 +15,16 @@ public interface StatsMapper extends Logging {
     List<Map<String, Object>> getMonthlyVolume(String userId) throws SQLException;
 
     /**
+     * 주간 수행 일관성(Consistency) 통계 조회
+     */
+    List<Map<String, Object>> getConsistencyStats(String userId) throws SQLException;
+
+    /**
+     * 종목별 수행 정확도 데이터 조회
+     */
+    List<Map<String, Object>> getExerciseAccuracy(String userId) throws SQLException;
+
+    /**
      * 날짜별 활동 빈도(Heatmap) 조회
      */
     List<Map<String, Object>> getDailyActivity(String userId) throws SQLException;

@@ -85,9 +85,39 @@ const fetchContent = async (detail) => {
   }
 
   try {
-    if (['volume', 'consistency', 'power'].includes(detail)) {
-      // For now, use static data. In a real app, this would be an API call.
-      chartData.value = staticChartContent[detail]
+    if (detail === 'volume') {
+        const response = await fetch(`/api/stats/volume?userId=${store.loggedInEmail}`)
+        if (response.ok) {
+            const data = await response.json()
+            chartData.value = { 
+                title: store.t.volumeTitle,
+                desc: store.t.volumeDesc,
+                labels: data.labels,
+                data: data.data
+            };
+        }
+    } else if (detail === 'consistency') {
+        const response = await fetch(`/api/stats/consistency?userId=${store.loggedInEmail}`)
+        if (response.ok) {
+            const data = await response.json()
+            chartData.value = { 
+                title: store.t.consistencyTitle,
+                desc: store.t.consistencyDesc,
+                labels: data.labels,
+                data: data.data
+            };
+        }
+    } else if (detail === 'power') {
+        const response = await fetch(`/api/stats/accuracy?userId=${store.loggedInEmail}`)
+        if (response.ok) {
+            const data = await response.json()
+            chartData.value = { 
+                title: store.t.powerTitle,
+                desc: store.t.powerDesc,
+                labels: data.labels,
+                data: data.data
+            };
+        }
     } else if (detail === 'heatmap') {
         const response = await fetch(`/api/stats/heatmap?userId=${store.loggedInEmail}`)
         if (response.ok) {
@@ -105,7 +135,7 @@ const fetchContent = async (detail) => {
             const history = await response.json()
             // 백엔드 WorkoutDTO 배열을 HistoryLogs 형식으로 변환
             historyData.value = history.reduce((acc, log) => {
-              const date = log.writeDate ? log.writeDate.split('T')[0] : 'N/A';
+              const date = log.workoutDate ? log.workoutDate.split(' ')[0] : 'N/A';
               const month = date !== 'N/A' ? `${parseInt(date.split('-')[1])}${store.t.monthLabel}` : 'N/A';
               
               let group = acc.find(g => g.date === date);
@@ -115,9 +145,9 @@ const fetchContent = async (detail) => {
               }
               
               group.logs.push({
-                id: log.workoutId || 'LOG',
+                id: log.recordId || 'LOG',
                 type: log.exercise,
-                time: log.writeDate ? log.writeDate.split('T')[1].substring(0, 5) : '00:00',
+                time: log.workoutDate ? log.workoutDate.split(' ')[1].substring(0, 5) : '00:00',
                 stats: `${log.weight}kg x ${log.reps}`
               });
               return acc;
@@ -143,9 +173,10 @@ const fetchContent = async (detail) => {
 watch(() => props.activeDetail, (newVal) => {
   if (newVal) {
     fetchContent(newVal)
-    selectedMonth.value = '5월' // Reset month when modal opens for history
+    // 현재 월을 한글 표기법에 맞춰 자동 선택 (예: '2월')
+    selectedMonth.value = `${new Date().getMonth() + 1}${store.t.monthLabel}`
   }
-}, { immediate: true }) // Fetch content immediately if modal is opened with activeDetail
+}, { immediate: true })
 
 const filteredHistory = computed(() => {
     if (!historyData.value) return [];
@@ -210,10 +241,10 @@ const handleUpgrade = () => {
             <div v-for="(val, i) in chartData.data" :key="i" class="flex-1 flex flex-col items-center gap-4 group">
               <div 
                 class="w-full bg-blue-500/10 rounded-t-sm relative transition-all duration-500 hover:bg-blue-500/40"
-                :style="{ height: (val / Math.max(...chartData.data) * 100) + '%' }"
+                :style="{ height: chartData.data.length > 0 ? (val / Math.max(...chartData.data, 1) * 100) + '%' : '0%' }"
               >
                 <div class="absolute -top-10 left-1/2 -translate-x-1/2 text-[10px] mono font-bold text-blue-400 opacity-0 group-hover:opacity-100 transition-all transform group-hover:-translate-y-1">
-                  {{ val }}{{ activeDetail === 'consistency' ? '%' : '' }}
+                  {{ val }}{{ ['consistency', 'power'].includes(activeDetail) ? '%' : '' }}
                 </div>
                 <div class="absolute inset-x-0 bottom-0 h-1 bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.5)]" />
               </div>

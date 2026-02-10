@@ -6291,3 +6291,197 @@ This generated password is for development use only. Your security configuration
 (BaseJdbcLogger.java:135) - ==>  Preparing: UPDATE users SET height=?, weight=?, skeletalMuscle=?, age=?, gender=?, level=?, goal=? WHERE userId=?
 (BaseJdbcLogger.java:135) - ==> Parameters: 178.0(Double), 73.0(Double), 34.0(Double), 26(Integer), 1(Integer), beginner(String), strength(String), rkdgur2016(String)
 (BaseJdbcLogger.java:135) - <==    Updates: 1
+(PropertySourcesPropertyResolver.java:116) - Found key 'spring.application.name' in PropertySource 'configurationProperties' with value of type String
+(StartupInfoLogger.java:54) - Starting TempoTempoApplication using Java 17.0.12 with PID 8812 (C:\web_study\STS4-workspace\TempoTempo\bin\main started by windows10 in C:\web_study\STS4-workspace\TempoTempo)
+(StartupInfoLogger.java:55) - Running with Spring Boot v4.0.2, Spring v7.0.3
+(SpringApplication.java:652) - No active profile set, falling back to 1 default profile: "default"
+(TomcatWebServer.java:114) - Tomcat initialized with port 8081 (http)
+(DirectJDKLog.java:168) - Initializing ProtocolHandler ["http-nio-8081"]
+(DirectJDKLog.java:168) - Starting service [Tomcat]
+(DirectJDKLog.java:168) - Starting Servlet engine: [Apache Tomcat/11.0.15]
+(WebApplicationContextInitializer.java:77) - Root WebApplicationContext: initialization completed in 940 ms
+(UserDetailsServiceAutoConfiguration.java:83) - 
+
+Using generated security password: 9e498a76-3774-493f-b05a-89d466394250
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+(InitializeUserDetailsBeanManagerConfigurer.java:110) - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/favicon.ico]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/index.html]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/*.png]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/manifest.json]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/css/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/js/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/error]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WelcomePageHandlerMapping.java:60) - Adding welcome page: class path resource [static/index.html]
+(DirectJDKLog.java:168) - Starting ProtocolHandler ["http-nio-8081"]
+(TomcatWebServer.java:240) - Tomcat started on port 8081 (http) with context path '/'
+(StartupInfoLogger.java:60) - Started TempoTempoApplication in 2.282 seconds (process running for 2.824)
+(DirectJDKLog.java:168) - Initializing Spring DispatcherServlet 'dispatcherServlet'
+(FrameworkServlet.java:523) - Initializing Servlet 'dispatcherServlet'
+(FrameworkServlet.java:545) - Completed initialization in 1 ms
+(UserController.java:28) - 로그인 시도 - ID: rkdgur2016, 비번입력여부: true
+(HikariDataSource.java:109) - HikariPool-1 - Starting...
+(HikariPool.java:580) - HikariPool-1 - Added connection org.mariadb.jdbc.Connection@25998328
+(HikariDataSource.java:122) - HikariPool-1 - Start completed.
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT u.userId, u.password, u.name, u.userState, u.subscribeState, u.grade, u.height, u.weight, u.skeletalMuscle, u.age, u.gender, u.level, u.goal FROM users u WHERE u.userId = ?
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(UserController.java:35) - DB 사용자 조회 성공 - ID: rkdgur2016, DB비번(해시)존재여부: true
+(UserController.java:39) - 비밀번호 대조 결과: true
+(UserController.java:43) - 로그인 성공 : rkdgur2016
+(UserController.java:28) - 로그인 시도 - ID: rkdgur2016, 비번입력여부: true
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT u.userId, u.password, u.name, u.userState, u.subscribeState, u.grade, u.height, u.weight, u.skeletalMuscle, u.age, u.gender, u.level, u.goal FROM users u WHERE u.userId = ?
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(UserController.java:35) - DB 사용자 조회 성공 - ID: rkdgur2016, DB비번(해시)존재여부: true
+(UserController.java:39) - 비밀번호 대조 결과: true
+(UserController.java:43) - 로그인 성공 : rkdgur2016
+(PropertySourcesPropertyResolver.java:116) - Found key 'spring.application.name' in PropertySource 'configurationProperties' with value of type String
+(StartupInfoLogger.java:54) - Starting TempoTempoApplication using Java 17.0.12 with PID 4808 (C:\web_study\STS4-workspace\TempoTempo\bin\main started by windows10 in C:\web_study\STS4-workspace\TempoTempo)
+(StartupInfoLogger.java:55) - Running with Spring Boot v4.0.2, Spring v7.0.3
+(SpringApplication.java:652) - No active profile set, falling back to 1 default profile: "default"
+(TomcatWebServer.java:114) - Tomcat initialized with port 8081 (http)
+(DirectJDKLog.java:168) - Initializing ProtocolHandler ["http-nio-8081"]
+(DirectJDKLog.java:168) - Starting service [Tomcat]
+(DirectJDKLog.java:168) - Starting Servlet engine: [Apache Tomcat/11.0.15]
+(WebApplicationContextInitializer.java:77) - Root WebApplicationContext: initialization completed in 907 ms
+(UserDetailsServiceAutoConfiguration.java:83) - 
+
+Using generated security password: 57e3f86f-cf31-4dfc-99ba-376e9d73bced
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+(InitializeUserDetailsBeanManagerConfigurer.java:110) - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/favicon.ico]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/index.html]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/*.png]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/manifest.json]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/css/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/js/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/error]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WelcomePageHandlerMapping.java:60) - Adding welcome page: class path resource [static/index.html]
+(DirectJDKLog.java:168) - Starting ProtocolHandler ["http-nio-8081"]
+(TomcatWebServer.java:240) - Tomcat started on port 8081 (http) with context path '/'
+(StartupInfoLogger.java:60) - Started TempoTempoApplication in 2.18 seconds (process running for 2.684)
+(DirectJDKLog.java:168) - Initializing Spring DispatcherServlet 'dispatcherServlet'
+(FrameworkServlet.java:523) - Initializing Servlet 'dispatcherServlet'
+(FrameworkServlet.java:545) - Completed initialization in 1 ms
+(UserController.java:28) - 로그인 시도 - ID: rkdgur2016, 비번입력여부: true
+(HikariDataSource.java:109) - HikariPool-1 - Starting...
+(HikariPool.java:580) - HikariPool-1 - Added connection org.mariadb.jdbc.Connection@3e4e1b26
+(HikariDataSource.java:122) - HikariPool-1 - Start completed.
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT u.userId, u.password, u.name, u.userState, u.subscribeState, u.grade, u.height, u.weight, u.skeletalMuscle, u.age, u.gender, u.level, u.goal FROM users u WHERE u.userId = ?
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(UserController.java:35) - DB 사용자 조회 성공 - ID: rkdgur2016, DB비번(해시)존재여부: true
+(UserController.java:39) - 비밀번호 대조 결과: true
+(UserController.java:43) - 로그인 성공 : rkdgur2016
+(WorkoutController.java:52) - 운동 기록 조회 시도 : userId = rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT recordId, userId, exercise, weight, reps, setCount, eccentric, pause, concentric, totalDuration, workoutDate FROM workoutRecords WHERE userId = ? ORDER BY workoutDate DESC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 0
+(StatsService.java:20) - getVolumeStats() : rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT DATE_FORMAT(workoutDate, '%b') as label, SUM(weight * reps) as value FROM workoutRecords WHERE userId = ? AND workoutDate >= DATE_SUB(NOW(), INTERVAL 1 YEAR) GROUP BY DATE_FORMAT(workoutDate, '%Y-%m') ORDER BY workoutDate ASC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 0
+(WorkoutController.java:33) - 운동 기록 저장 시도 : WorkoutDTO [recordId=null, userId=rkdgur2016, exercise=, weight=100.0, reps=1, setCount=1, totalDuration=5.5, workoutDate=null]
+(WorkoutService.java:30) - doSave() : WorkoutDTO [recordId=null, userId=rkdgur2016, exercise=, weight=100.0, reps=1, setCount=1, totalDuration=5.5, workoutDate=null]
+(BaseJdbcLogger.java:135) - ==>  Preparing: INSERT INTO workoutRecords ( userId, exercise, weight, reps, setCount, eccentric, pause, concentric, totalDuration, workoutDate ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW() )
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String), (String), 100.0(Double), 1(Integer), 1(Integer), 3.0(Double), 1.0(Double), 1.5(Double), 5.5(Double)
+(BaseJdbcLogger.java:135) - <==    Updates: 1
+(WorkoutController.java:52) - 운동 기록 조회 시도 : userId = rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT recordId, userId, exercise, weight, reps, setCount, eccentric, pause, concentric, totalDuration, workoutDate FROM workoutRecords WHERE userId = ? ORDER BY workoutDate DESC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(StatsService.java:20) - getVolumeStats() : rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT DATE_FORMAT(workoutDate, '%b') as label, SUM(weight * reps) as value FROM workoutRecords WHERE userId = ? AND workoutDate >= DATE_SUB(NOW(), INTERVAL 1 YEAR) GROUP BY DATE_FORMAT(workoutDate, '%Y-%m') ORDER BY workoutDate ASC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(WorkoutController.java:52) - 운동 기록 조회 시도 : userId = rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT recordId, userId, exercise, weight, reps, setCount, eccentric, pause, concentric, totalDuration, workoutDate FROM workoutRecords WHERE userId = ? ORDER BY workoutDate DESC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(WorkoutController.java:52) - 운동 기록 조회 시도 : userId = rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT recordId, userId, exercise, weight, reps, setCount, eccentric, pause, concentric, totalDuration, workoutDate FROM workoutRecords WHERE userId = ? ORDER BY workoutDate DESC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(PropertySourcesPropertyResolver.java:116) - Found key 'spring.application.name' in PropertySource 'configurationProperties' with value of type String
+(StartupInfoLogger.java:54) - Starting TempoTempoApplication using Java 17.0.12 with PID 24804 (C:\web_study\STS4-workspace\TempoTempo\bin\main started by windows10 in C:\web_study\STS4-workspace\TempoTempo)
+(StartupInfoLogger.java:55) - Running with Spring Boot v4.0.2, Spring v7.0.3
+(SpringApplication.java:652) - No active profile set, falling back to 1 default profile: "default"
+(TomcatWebServer.java:114) - Tomcat initialized with port 8081 (http)
+(DirectJDKLog.java:168) - Initializing ProtocolHandler ["http-nio-8081"]
+(DirectJDKLog.java:168) - Starting service [Tomcat]
+(DirectJDKLog.java:168) - Starting Servlet engine: [Apache Tomcat/11.0.15]
+(WebApplicationContextInitializer.java:77) - Root WebApplicationContext: initialization completed in 955 ms
+(UserDetailsServiceAutoConfiguration.java:83) - 
+
+Using generated security password: 6a465a03-a158-460e-906c-b412e4364db0
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+(InitializeUserDetailsBeanManagerConfigurer.java:110) - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/favicon.ico]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/index.html]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/*.png]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/manifest.json]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/css/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/js/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/error]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WebSecurity.java:317) - You are asking Spring Security to ignore PathPattern [/static/assets/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+(WelcomePageHandlerMapping.java:60) - Adding welcome page: class path resource [static/index.html]
+(DirectJDKLog.java:168) - Starting ProtocolHandler ["http-nio-8081"]
+(TomcatWebServer.java:240) - Tomcat started on port 8081 (http) with context path '/'
+(StartupInfoLogger.java:60) - Started TempoTempoApplication in 2.273 seconds (process running for 2.796)
+(DirectJDKLog.java:168) - Initializing Spring DispatcherServlet 'dispatcherServlet'
+(FrameworkServlet.java:523) - Initializing Servlet 'dispatcherServlet'
+(FrameworkServlet.java:545) - Completed initialization in 0 ms
+(UserController.java:28) - 로그인 시도 - ID: rkdgur2016, 비번입력여부: true
+(HikariDataSource.java:109) - HikariPool-1 - Starting...
+(HikariPool.java:580) - HikariPool-1 - Added connection org.mariadb.jdbc.Connection@7e863707
+(HikariDataSource.java:122) - HikariPool-1 - Start completed.
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT u.userId, u.password, u.name, u.userState, u.subscribeState, u.grade, u.height, u.weight, u.skeletalMuscle, u.age, u.gender, u.level, u.goal FROM users u WHERE u.userId = ?
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(UserController.java:35) - DB 사용자 조회 성공 - ID: rkdgur2016, DB비번(해시)존재여부: true
+(UserController.java:39) - 비밀번호 대조 결과: true
+(UserController.java:43) - 로그인 성공 : rkdgur2016
+(WorkoutController.java:52) - 운동 기록 조회 시도 : userId = rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT recordId, userId, exercise, weight, reps, setCount, eccentric, pause, concentric, totalDuration, workoutDate FROM workoutRecords WHERE userId = ? ORDER BY workoutDate DESC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(StatsService.java:20) - getVolumeStats() : rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT DATE_FORMAT(workoutDate, '%b') as label, SUM(weight * reps) as value FROM workoutRecords WHERE userId = ? AND workoutDate >= DATE_SUB(NOW(), INTERVAL 1 YEAR) GROUP BY DATE_FORMAT(workoutDate, '%Y-%m') ORDER BY workoutDate ASC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(WorkoutController.java:52) - 운동 기록 조회 시도 : userId = rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT recordId, userId, exercise, weight, reps, setCount, eccentric, pause, concentric, totalDuration, workoutDate FROM workoutRecords WHERE userId = ? ORDER BY workoutDate DESC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(WorkoutController.java:33) - 운동 기록 저장 시도 : WorkoutDTO [recordId=null, userId=rkdgur2016, exercise=, weight=100.0, reps=2, setCount=2, totalDuration=11.0, workoutDate=null]
+(WorkoutService.java:30) - doSave() : WorkoutDTO [recordId=null, userId=rkdgur2016, exercise=, weight=100.0, reps=2, setCount=2, totalDuration=11.0, workoutDate=null]
+(BaseJdbcLogger.java:135) - ==>  Preparing: INSERT INTO workoutRecords ( userId, exercise, weight, reps, setCount, eccentric, pause, concentric, totalDuration, workoutDate ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW() )
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String), (String), 100.0(Double), 2(Integer), 2(Integer), 3.0(Double), 1.0(Double), 1.5(Double), 11.0(Double)
+(BaseJdbcLogger.java:135) - <==    Updates: 1
+(WorkoutController.java:52) - 운동 기록 조회 시도 : userId = rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT recordId, userId, exercise, weight, reps, setCount, eccentric, pause, concentric, totalDuration, workoutDate FROM workoutRecords WHERE userId = ? ORDER BY workoutDate DESC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 2
+(StatsService.java:20) - getVolumeStats() : rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT DATE_FORMAT(workoutDate, '%b') as label, SUM(weight * reps) as value FROM workoutRecords WHERE userId = ? AND workoutDate >= DATE_SUB(NOW(), INTERVAL 1 YEAR) GROUP BY DATE_FORMAT(workoutDate, '%Y-%m') ORDER BY workoutDate ASC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 1
+(WorkoutController.java:52) - 운동 기록 조회 시도 : userId = rkdgur2016
+(BaseJdbcLogger.java:135) - ==>  Preparing: SELECT recordId, userId, exercise, weight, reps, setCount, eccentric, pause, concentric, totalDuration, workoutDate FROM workoutRecords WHERE userId = ? ORDER BY workoutDate DESC
+(BaseJdbcLogger.java:135) - ==> Parameters: rkdgur2016(String)
+(BaseJdbcLogger.java:135) - <==      Total: 2

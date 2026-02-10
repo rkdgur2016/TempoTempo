@@ -179,7 +179,7 @@ const restart = () => {
 const finishSession = async () => {
   try {
     if (!store.isGuest) {
-      await fetch(`/api/workout/save`, {
+      const response = await fetch(`/api/workout/save`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -187,18 +187,22 @@ const finishSession = async () => {
           exercise: store.workoutInfo.exercise,
           weight: store.workoutInfo.weight,
           reps: store.workoutInfo.reps,
-          setCount: store.workoutInfo.setCount,
+          setCount: setCount.value, // 현재 완료된 세션의 실제 세트 수 사용
           eccentric: store.calculatedTempo.eccentric,
           pause: store.calculatedTempo.pause,
           concentric: store.calculatedTempo.concentric,
           totalDuration: store.calculatedTempo.totalDuration
         })
       })
+      
+      if (!response.ok) {
+        throw new Error('Failed to save workout')
+      }
     }
-    router.push('/workout-info')
+    router.push('/dashboard')
   } catch (error) {
     console.error('Save workout failed:', error)
-    router.push('/workout-info')
+    router.push('/dashboard')
   }
 }
 
