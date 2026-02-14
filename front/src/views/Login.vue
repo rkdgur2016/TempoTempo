@@ -49,7 +49,8 @@ const handleLogin = async () => {
         level: data.level || 'beginner',
         goal: data.goal || 'hypertrophy',
         subscribeState: data.subscribeState,
-        grade: data.grade
+        grade: data.grade,
+        userId: data.userId // Add userId to the store
       })
       router.push('/dashboard')
     } else {

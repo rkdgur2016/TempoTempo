@@ -31,6 +31,9 @@
             <if test="category != null and category != ''">
                 AND category = #{category}
             </if>
+            <if test="exerciseName != null and exerciseName != ''">
+                AND exerciseName LIKE CONCAT('%', #{exerciseName}, '%')
+            </if>
         </where>
         ORDER BY exerciseName ASC
     </select>

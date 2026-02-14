@@ -66,6 +66,7 @@ export const useAppStore = defineStore('app', {
             this.workoutInfo = { ...this.workoutInfo, ...info };
         },
         setCalculatedTempo(result) {
+            // console.log('Setting calculatedTempo in store:', result); // Removed for production
             this.calculatedTempo = result;
         },
         login(email, info) {

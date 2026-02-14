@@ -1,4 +1,4 @@
-export const calculateTempo = (user, workout, intensityFactor = 1.0) => {
+export const calculateLocalTempo = (user, workout, intensityFactor = 1.0) => {
     // Step A: Initialize Base Tempo (Based on Goal)
     let eccentric = 0;
     let pause = 0;
@@ -111,4 +111,24 @@ export const calculateTempo = (user, workout, intensityFactor = 1.0) => {
         analysisNote,
         recommendation
     };
+};
+
+export const fetchTempoPreview = async (goal, liftWeight, bodyWeight, reps) => {
+    try {
+        let url = `/api/workout/tempo-preview?goal=${goal}&liftWeight=${liftWeight}&reps=${reps}`;
+        if (bodyWeight && bodyWeight > 0) {
+            url += `&bodyWeight=${bodyWeight}`;
+        }
+        
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        // console.log('Tempo preview API response:', data); // Debugging log
+        return data;
+    } catch (error) {
+        console.error('Error fetching tempo preview:', error);
+        return null;
+    }
 };

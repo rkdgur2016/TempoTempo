@@ -47,6 +47,14 @@ const colors = computed(() => {
   }
 })
 
+onMounted(() => {
+  // console.log('Visualizer mounted. store.calculatedTempo:', store.calculatedTempo); // Removed for production
+  if (!store.calculatedTempo || store.calculatedTempo.eccentric === undefined || store.calculatedTempo.pause === undefined || store.calculatedTempo.concentric === undefined) {
+    // console.warn('store.calculatedTempo is incomplete or null/undefined on Visualizer mount.'); // Removed for production
+    // Removed redirect here to allow further debugging and rendering attempts.
+  }
+});
+
 const startExercise = async () => {
   audioService.init()
   isCountingDown.value = true
@@ -73,6 +81,12 @@ const beginSession = () => {
   isPaused.value = false
   currentRep.value = 1
 
+  if (!store.calculatedTempo || store.calculatedTempo.singleRepDuration === undefined || store.calculatedTempo.singleRepDuration <= 0) {
+    // console.error('Calculated tempo is invalid for session start:', store.calculatedTempo); // Removed for production
+    router.push('/workout-info'); // Redirect if invalid tempo data
+    return;
+  }
+
   const repWidth = store.calculatedTempo.singleRepDuration * UNITS_PER_SECOND
   const totalDuration = store.workoutInfo.reps * store.calculatedTempo.singleRepDuration
 
@@ -88,6 +102,11 @@ const beginSession = () => {
 }
 
 const runRep = (repNum) => {
+  if (!store.calculatedTempo) {
+    // console.error('Calculated tempo is null during runRep. Redirecting.'); // Removed for production
+    router.push('/workout-info');
+    return;
+  }
   const tl = gsap.timeline({
     onComplete: () => {
       if (repNum < store.workoutInfo.reps) {
@@ -178,12 +197,12 @@ const restart = () => {
 
 const finishSession = async () => {
   try {
-    if (!store.isGuest) {
+    if (!store.isGuest && store.userInfo.userId) { // Ensure userId is present
       const response = await fetch(`/api/workout/save`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          userId: store.loggedInEmail,
+          userId: store.userInfo.userId, // Use userId from store.userInfo
           exercise: store.workoutInfo.exercise,
           weight: store.workoutInfo.weight,
           reps: store.workoutInfo.reps,
@@ -201,13 +220,17 @@ const finishSession = async () => {
     }
     router.push('/dashboard')
   } catch (error) {
-    console.error('Save workout failed:', error)
+    // console.error('Save workout failed:', error) // Removed for production
     router.push('/dashboard')
   }
 }
 
 const pathData = computed(() => {
-  if (!store.calculatedTempo) return ""
+  // console.log('pathData computed - store.calculatedTempo:', store.calculatedTempo); // Removed for production
+  if (!store.calculatedTempo || store.calculatedTempo.singleRepDuration === undefined || store.calculatedTempo.singleRepDuration <= 0) {
+    // console.warn('pathData: calculatedTempo is invalid. Returning empty path.'); // Removed for production
+    return "";
+  }
   const tempo = store.calculatedTempo
   const reps = store.workoutInfo.reps
   const repWidth = tempo.singleRepDuration * UNITS_PER_SECOND

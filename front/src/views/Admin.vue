@@ -10,7 +10,8 @@ const exercises = ref([])
 const newExercise = ref({
   exerciseName: '',
   category: 'UPPER_BODY',
-  intensityFactor: 1.0
+  intensityFactor: 1.0,
+  creatorId: store.userInfo.userId // Use userId from store.userInfo
 })
 const message = ref({ text: '', type: null })
 
@@ -52,6 +53,9 @@ const fetchExercises = async () => {
 const handleAddExercise = async () => {
   if (!newExercise.value.exerciseName) return
 
+  // console.log('Attempting to add exercise. LoggedInEmail:', store.loggedInEmail); // Removed for production
+  // console.log('New Exercise Data before sending:', JSON.stringify(newExercise.value)); // Removed for production
+
   try {
     const response = await fetch(`/api/admin/exercise/save`, {
       method: 'POST',
@@ -61,7 +65,7 @@ const handleAddExercise = async () => {
 
     if (response.ok) {
       showFeedback(store.t.exerciseSaved, 'success')
-      newExercise.value = { exerciseName: '', category: 'UPPER_BODY', intensityFactor: 1.0 }
+      newExercise.value = { exerciseName: '', category: 'UPPER_BODY', intensityFactor: 1.0, creatorId: store.userInfo.userId } // Re-initialize creatorId
       await fetchExercises()
     } else {
       showFeedback(store.t.deploymentError, 'error')

@@ -41,9 +41,18 @@ public class ExerciseController implements Logging {
      * 전체 종목 조회
      */
     @GetMapping("/list")
-    public ResponseEntity<List<ExerciseDTO>> getExerciseList() {
+    public ResponseEntity<List<ExerciseDTO>> getExerciseList(
+            @RequestParam(value = "category", required = false) String category,
+            @RequestParam(value = "search", required = false) String search) {
         try {
-            return ResponseEntity.ok(exerciseService.doRetrieve(new ExerciseDTO()));
+            ExerciseDTO searchVO = new ExerciseDTO();
+            if (category != null && !category.isEmpty()) {
+                searchVO.setCategory(category);
+            }
+            if (search != null && !search.isEmpty()) {
+                searchVO.setExerciseName(search); // Reuse exerciseName for search query
+            }
+            return ResponseEntity.ok(exerciseService.doRetrieve(searchVO));
         } catch (SQLException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
